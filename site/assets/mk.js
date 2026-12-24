@@ -314,7 +314,7 @@
     document.addEventListener('DOMContentLoaded', function () {
       var barra = document.querySelector('.mk-demo-bar .mk-wrap');
       if (barra) barra.innerHTML = '<strong>Demonstração.</strong> Todos os profissionais abaixo são fictícios. ' +
-        'Não há contato nem agendamento. <a href="' + MK.raiz + '"><u>Sair da demonstração</u></a>';
+        'Sem contato ou reserva real. <a href="' + MK.raiz + '"><u>Sair da demonstração</u></a>';
     });
     /* Os links relativos do HTML continuam na demonstração. */
     document.addEventListener('click', function (e) {
