@@ -177,7 +177,7 @@
         <h2>Fale com a gente</h2>
         <p>Dúvida sobre cadastro, correção de perfil ou parceria?</p>
         <div class="mk-aside-cta">
-          <a class="mk-btn mk-btn-wa" id="contato-wa" href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
+          <a class="mk-btn mk-btn-wa" id="contato-wa" href="../cadastro/">Conheça o piloto</a>
         </div>
       </div>
     </aside>
@@ -228,10 +228,7 @@ MK.carregarBase().then(function (base) {
   document.getElementById('s-esp').textContent = base.especialidades.length;
   document.getElementById('s-cid').textContent = base.cidades.length;
 });
-document.getElementById('contato-wa').href = MK.whatsappURL(
-  MK.config.whatsappPlataforma,
-  'Olá, Medicaralia! Tenho uma dúvida sobre a plataforma.'
-);
+// Canal oficial será divulgado após configuração.
 </script>
 
 </body>
