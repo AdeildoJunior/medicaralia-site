@@ -114,7 +114,7 @@ document.addEventListener('click', function (e) {
     document.title = 'Profissional não encontrado — Medicaralia';
     alvo.innerHTML =
       '<div class="mk-empty" style="margin:40px 0 64px">' +
-        '<div class="mk-empty-icon" aria-hidden="true">🤔</div>' +
+        '' +
         '<h3>Não encontramos esse profissional</h3>' +
         '<p>O perfil pode ter sido removido ou o endereço está incompleto.</p>' +
         '<a class="mk-btn mk-btn-primary" href="../profissionais/">Ver todos os profissionais</a>' +
@@ -146,14 +146,14 @@ document.addEventListener('click', function (e) {
       '<div>' +
         '<div class="mk-card">' +
           '<div class="mk-profile-head">' +
-            '<div class="mk-profile-avatar" aria-hidden="true">' + MK.esc(p.avatar || '🩺') + '</div>' +
+            '<div class="mk-profile-avatar" aria-hidden="true">' + MK.esc(MK.initials(p.nome)) + '</div>' +
             '<div>' +
               '<h1 class="mk-profile-name">' + MK.esc(p.nome) + '</h1>' +
               '<p class="mk-profile-esp">' + MK.esc(p.especialidade) + '</p>' +
               '<div class="mk-profile-meta">' +
-                '<span>📍 ' + MK.esc(p.bairro) + ', ' + MK.esc(p.cidade) + '/' + MK.esc(p.estado) + '</span>' +
-                (p.registro ? '<span>🪪 ' + MK.esc(p.registro) + '</span>' : '') +
-                (p.horarios ? '<span>🕐 ' + MK.esc(p.horarios) + '</span>' : '') +
+                '<span>' + MK.esc(p.bairro) + ', ' + MK.esc(p.cidade) + '/' + MK.esc(p.estado) + '</span>' +
+                (p.registro ? '<span>' + MK.esc(p.registro) + '</span>' : '') +
+                (p.horarios ? '<span>' + MK.esc(p.horarios) + '</span>' : '') +
               '</div>' +
               '<div class="mk-prof-tags" style="margin-top:12px">' +
                 (p.atende_online ? '<span class="mk-tag mk-tag--green">Teleconsulta</span>' : '') +
@@ -192,11 +192,11 @@ document.addEventListener('click', function (e) {
           '<div class="mk-dir-list">' +
             listaRel.map(function (o) {
               return '<article class="mk-result" style="box-shadow:none">' +
-                '<div class="mk-result-avatar" aria-hidden="true">' + MK.esc(o.avatar || '🩺') + '</div>' +
+                '<div class="mk-result-avatar" aria-hidden="true">' + MK.esc(MK.initials(o.nome)) + '</div>' +
                 '<div class="mk-result-body">' +
                   '<h3 class="mk-result-name"><a href="../profissional/?p=' + encodeURIComponent(o.slug) + '">' + MK.esc(o.nome) + '</a></h3>' +
                   '<p class="mk-result-esp">' + MK.esc(o.especialidade) + '</p>' +
-                  '<p class="mk-result-local">📍 ' + MK.esc(o.bairro) + ', ' + MK.esc(o.cidade) + '/' + MK.esc(o.estado) + '</p>' +
+                  '<p class="mk-result-local">' + MK.esc(o.bairro) + ', ' + MK.esc(o.cidade) + '/' + MK.esc(o.estado) + '</p>' +
                 '</div>' +
                 '<div class="mk-result-side">' +
                   '<a class="mk-btn mk-btn-ghost" href="../profissional/?p=' + encodeURIComponent(o.slug) + '">Ver perfil</a>' +
