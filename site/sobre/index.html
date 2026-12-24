@@ -14,7 +14,7 @@
 
 <div class="mk-demo-bar" role="status">
   <div class="mk-wrap">
-    <strong>Prévia do site.</strong> Os profissionais exibidos são fictícios, criados apenas para demonstrar o funcionamento. Nenhum é uma pessoa real e nenhum contato é válido.
+    <strong>Pré-lançamento.</strong> Ainda não há profissionais publicados e o cadastro não está aberto.
   </div>
 </div>
 
@@ -28,9 +28,10 @@
       <nav class="mk-nav" aria-label="Navegação principal">
         <a href="../" class="mk-nav-link">Início</a>
         <a href="../profissionais/" class="mk-nav-link">Profissionais</a>
+        <a href="../plantoes/" class="mk-nav-link">Plantões</a>
         <a href="../sobre/" class="mk-nav-link" aria-current="page">Sobre</a>
       </nav>
-      <a href="../cadastro/" class="mk-btn mk-btn-primary">Cadastre-se grátis</a>
+      <a href="../cadastro/" class="mk-btn mk-btn-primary">Conheça o piloto</a>
     </div>
   </div>
 </header>
@@ -53,7 +54,7 @@
     <div>
       <div class="mk-card">
         <h2>O que a Medicaralia faz</h2>
-        <p>Somos um diretório de profissionais de saúde. O paciente busca por especialidade, cidade e bairro, encontra o profissional, vê as informações do perfil e fala direto com ele pelo WhatsApp.</p>
+        <p>A Medicaralia está construindo um diretório de profissionais de saúde com busca por especialidade, cidade e bairro. Está em pré-lançamento.</p>
         <p>Não intermediamos a consulta, não cobramos comissão por atendimento e não interferimos na conduta clínica. Nosso papel é dar visibilidade a quem está começando.</p>
       </div>
 
@@ -63,7 +64,7 @@
           <li>Buscar por especialidade, cidade e bairro — de graça, sem cadastro</li>
           <li>Comparar perfis, serviços e valores informados pelo profissional</li>
           <li>Ver a região de atendimento no mapa</li>
-          <li>Falar direto com o profissional, sem intermediários</li>
+          <li>Falar direto com o profissional pelo canal que ele autorizar</li>
         </ul>
         <p style="margin-top:18px">
           <a class="mk-btn mk-btn-primary" href="../profissionais/">Buscar profissionais</a>
@@ -73,69 +74,27 @@
       <div class="mk-card">
         <h2>Como funciona para o profissional</h2>
         <ul class="mk-list-check">
-          <li>Você envia seus dados pelo formulário de cadastro</li>
-          <li>Conferimos se o registro profissional está ativo</li>
-          <li>Montamos seu perfil e publicamos em até 48h</li>
-          <li>Os contatos chegam direto no seu WhatsApp</li>
+          <li>Você pede a entrada no piloto e autoriza o uso dos dados (ainda fechado)</li>
+          <li>Conferimos o registro na fonte oficial do conselho</li>
+          <li>Você aprova a prévia do perfil antes de publicar</li>
+          <li>Os contatos chegam direto a você</li>
         </ul>
         <p style="margin-top:18px">
-          <a class="mk-btn mk-btn-primary" href="../cadastro/">Cadastrar meu perfil</a>
+          <a class="mk-btn mk-btn-primary" href="../cadastro/">Programa de fundadores</a>
         </p>
       </div>
 
       <div class="mk-card" id="planos" style="scroll-margin-top:90px">
         <h2>Planos</h2>
-        <p>O plano gratuito é permanente para quem está começando. Os planos pagos existem para quem quer mais alcance — não para liberar o básico.</p>
-        <div class="mk-planos" style="margin-top:20px">
-
-          <div class="mk-plano">
-            <span class="mk-plano-badge">Começando</span>
-            <h3>Perfil Gratuito</h3>
-            <div class="mk-plano-preco">R$ 0<small> /mês</small></div>
-            <ul class="mk-list-check">
-              <li>Perfil público completo</li>
-              <li>Aparece na busca e no mapa</li>
-              <li>Botão de WhatsApp</li>
-              <li>Até 3 serviços listados</li>
-            </ul>
-            <a class="mk-btn mk-btn-primary" href="../cadastro/">Começar grátis</a>
-          </div>
-
-          <div class="mk-plano mk-plano--destaque">
-            <span class="mk-plano-badge">Mais escolhido</span>
-            <h3>Perfil Destaque</h3>
-            <div class="mk-plano-preco">R$ 49<small> /mês</small></div>
-            <ul class="mk-list-check">
-              <li>Tudo do plano gratuito</li>
-              <li>Prioridade nos resultados da sua região</li>
-              <li>Serviços ilimitados no perfil</li>
-              <li>Selo de perfil verificado</li>
-            </ul>
-            <a class="mk-btn mk-btn-primary" href="../cadastro/">Quero o destaque</a>
-          </div>
-
-          <div class="mk-plano">
-            <span class="mk-plano-badge">Clínicas</span>
-            <h3>Equipe</h3>
-            <div class="mk-plano-preco">R$ 129<small> /mês</small></div>
-            <ul class="mk-list-check">
-              <li>Até 5 profissionais</li>
-              <li>Página da clínica</li>
-              <li>Relatório mensal de contatos</li>
-              <li>Suporte prioritário</li>
-            </ul>
-            <a class="mk-btn mk-btn-ghost" href="../cadastro/">Falar com a equipe</a>
-          </div>
-
-        </div>
-        <p class="mk-aviso" style="margin-top:20px">Valores de referência da fase de validação do MVP. Condições e disponibilidade podem mudar antes do lançamento comercial.</p>
+        <p>A previsão é um perfil básico gratuito. Recursos pagos estão em estudo, sem preço definido e sem cobrança. Não venderemos selo de verificação nem posição que sugira superioridade profissional.</p>
       </div>
 
       <div class="mk-card" id="privacidade" style="scroll-margin-top:90px">
         <h2>Privacidade e uso de dados (LGPD)</h2>
         <p><strong style="color:var(--mk-text)">Quem busca:</strong> não exigimos cadastro nem coletamos dados de saúde do paciente. A busca acontece inteiramente no seu navegador.</p>
-        <p><strong style="color:var(--mk-text)">Quem se cadastra:</strong> coletamos apenas dados profissionais e de contato — nome, área de atuação, registro, cidade, WhatsApp e e-mail. Usamos esses dados para montar o perfil público e falar com você.</p>
-        <p><strong style="color:var(--mk-text)">Seus direitos:</strong> você pode pedir a correção ou a exclusão do seu perfil a qualquer momento, pelo mesmo WhatsApp usado no cadastro. Atendemos em até 15 dias.</p>
+        <p><strong style="color:var(--mk-text)">Cadastro:</strong> fechado nesta fase; o site não recebe dados pessoais. A política de privacidade, com responsável e contato, será publicada antes da abertura.</p>
+        <p><strong style="color:var(--mk-text)">Mapa:</strong> quando há perfis para exibir, o mapa é carregado de serviços externos (unpkg e OpenStreetMap), que recebem dados técnicos do acesso, como o endereço IP.</p>
+        <p><strong style="color:var(--mk-text)">Seus direitos:</strong> correção e exclusão de perfil em até 15 dias.</p>
         <p><strong style="color:var(--mk-text)">Não fazemos:</strong> venda de dados, criação de perfil sem autorização do profissional, nem publicação de dados clínicos de pacientes.</p>
       </div>
 
@@ -159,26 +118,15 @@
           <li>Rankings, notas ou selos que sugiram superioridade sem critério</li>
           <li>Depoimentos de pacientes identificáveis</li>
         </ul>
-        <p style="margin-top:16px">Encontrou um perfil com conteúdo irregular? Avise a gente — revisamos e corrigimos.</p>
+        <p style="margin-top:16px">O canal para denunciar conteúdo irregular será publicado antes do primeiro perfil.</p>
       </div>
     </div>
 
     <aside class="mk-aside-sticky">
       <div class="mk-card">
-        <h2>Em números</h2>
-        <dl class="mk-def">
-          <div><dt>Profissionais</dt><dd id="s-prof">—</dd></div>
-          <div><dt>Especialidades</dt><dd id="s-esp">—</dd></div>
-          <div><dt>Cidades</dt><dd id="s-cid">—</dd></div>
-        </dl>
-        <p class="mk-aviso" style="margin-top:16px">Fase de validação: os perfis exibidos hoje são demonstrativos e serão substituídos por profissionais reais conforme os cadastros forem confirmados.</p>
-      </div>
-      <div class="mk-card">
-        <h2>Fale com a gente</h2>
-        <p>Dúvida sobre cadastro, correção de perfil ou parceria?</p>
-        <div class="mk-aside-cta">
-          <a class="mk-btn mk-btn-wa" id="contato-wa" href="../cadastro/">Conheça o piloto</a>
-        </div>
+        <h2>Situação</h2>
+        <p>Pré-lançamento. Nenhum profissional publicado, cadastro fechado e canal de contato ainda não definido.</p>
+        <div class="mk-aside-cta"><a class="mk-btn mk-btn-ghost" href="../profissionais/?demo=1">Ver demonstração</a></div>
       </div>
     </aside>
 
@@ -207,7 +155,7 @@
       <div class="mk-footer-col">
         <h4>Para profissionais</h4>
         <div class="mk-footer-links">
-          <a href="../cadastro/">Cadastrar meu perfil</a>
+          <a href="../cadastro/">Programa de fundadores</a>
           <a href="../sobre/#planos">Planos</a>
           <a href="../sobre/#privacidade">Privacidade</a>
           <a href="../sobre/#termos">Termos de uso</a>
@@ -222,14 +170,5 @@
 </footer>
 
 <script src="../assets/mk.js"></script>
-<script>
-MK.carregarBase().then(function (base) {
-  document.getElementById('s-prof').textContent = base.profissionais.length;
-  document.getElementById('s-esp').textContent = base.especialidades.length;
-  document.getElementById('s-cid').textContent = base.cidades.length;
-});
-// Canal oficial será divulgado após configuração.
-</script>
-
 </body>
 </html>

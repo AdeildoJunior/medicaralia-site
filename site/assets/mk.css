@@ -1134,3 +1134,16 @@ img { max-width: 100%; display: block; }
 .mk-demo-bar strong { font-weight: 700; }
 .mk-demo-bar .mk-wrap { display: block; }
 @media (max-width: 620px) { .mk-demo-bar { font-size: 0.72rem; text-align: left; } }
+
+[hidden] { display: none !important; }
+
+/* Horários e plantões */
+.mk-agenda-dia { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; }
+.mk-agenda-dia strong { width: 72px; padding-top: 7px; font-size: .85rem; }
+.mk-agenda-dia div { display: flex; flex-wrap: wrap; gap: 8px; }
+.mk-slot { border: 1px solid var(--mk-line); background: #fff; color: var(--mk-text); border-radius: var(--mk-radius-sm); padding: 7px 14px; cursor: pointer; font: inherit; font-size: .85rem; }
+.mk-slot[aria-pressed="true"] { background: var(--mk-accent-dark); border-color: var(--mk-accent-dark); color: #fff; }
+.mk-plantao-filtros { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0; }
+.mk-plantao-filtros label { display: flex; flex-direction: column; gap: 4px; font-size: .8rem; color: var(--mk-muted); }
+.mk-plantao-filtros select { min-width: 180px; padding: 10px; border: 1px solid var(--mk-line); border-radius: var(--mk-radius-sm); background: #fff; font: inherit; }
+.mk-plantao-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-bottom: 32px; }

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Troca de plantões médicos | Medicaralia</title>
+  <meta name="description" content="Mural de troca e repasse de plantões entre médicos. Em preparação." />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="stylesheet" href="../assets/mk.css" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <meta name="theme-color" content="#1a4f72" />
+</head>
+<body>
+
+<div class="mk-demo-bar" role="status">
+  <div class="mk-wrap">
+    <strong>Pré-lançamento.</strong> Ainda não há profissionais publicados e o cadastro não está aberto.
+  </div>
+</div>
+
+<header class="mk-header">
+  <div class="mk-wrap">
+    <div class="mk-header-inner">
+      <a href="../" class="mk-logo" aria-label="Medicaralia — Página inicial">
+        <div class="mk-logo-icon" aria-hidden="true">M</div>
+        Medic<span class="mk-logo-accent">aralia</span>
+      </a>
+      <nav class="mk-nav" aria-label="Navegação principal">
+        <a href="../" class="mk-nav-link">Início</a>
+        <a href="../profissionais/" class="mk-nav-link">Profissionais</a>
+        <a href="../plantoes/" class="mk-nav-link">Plantões</a>
+        <a href="../sobre/" class="mk-nav-link">Sobre</a>
+      </nav>
+      <a href="../cadastro/" class="mk-btn mk-btn-primary">Conheça o piloto</a>
+    </div>
+  </div>
+</header>
+
+<main class="mk-wrap">
+  <h1>Troca de plantões</h1>
+  <p>Um mural para médicos oferecerem, trocarem e procurarem plantões entre si.</p>
+  <div class="mk-card">
+    <p><strong>Em preparação.</strong> Será restrito a médicos com registro conferido. A troca ou o repasse depende das regras e da autorização da instituição e do responsável pela escala. Não publique dados de pacientes.</p>
+  </div>
+  <div id="plantoes"></div>
+</main>
+
+<footer class="mk-footer" aria-label="Rodapé Medicaralia">
+  <div class="mk-wrap">
+    <div class="mk-footer-grid">
+      <div>
+        <div class="mk-footer-logo">
+          <div class="mk-logo-icon" aria-hidden="true">M</div>
+          Medic<span class="mk-logo-accent">aralia</span>
+        </div>
+        <p class="mk-footer-desc">Visibilidade acessível para profissionais de saúde em início de carreira.</p>
+        <p class="mk-footer-aviso">As informações desta página são de caráter informativo e não substituem uma consulta profissional. Em caso de urgência, procure um serviço de emergência.</p>
+      </div>
+      <div class="mk-footer-col">
+        <h4>Para pacientes</h4>
+        <div class="mk-footer-links">
+          <a href="../profissionais/">Buscar profissionais</a>
+          <a href="../profissionais/?online=1">Teleconsulta</a>
+          <a href="../sobre/">Sobre a Medicaralia</a>
+        </div>
+      </div>
+      <div class="mk-footer-col">
+        <h4>Para profissionais</h4>
+        <div class="mk-footer-links">
+          <a href="../cadastro/">Programa de fundadores</a>
+          <a href="../sobre/#planos">Planos</a>
+        </div>
+      </div>
+    </div>
+    <div class="mk-footer-bottom">
+      <span>&copy; <span data-mk-ano>2026</span> Medicaralia · medicaralia.com.br</span>
+      <span>Feito para quem está começando na saúde.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/mk.js"></script>
+<script>
+(function () {
+  'use strict';
+  var alvo = document.getElementById('plantoes');
+  if (!MK.demo) {
+    alvo.innerHTML = '<div class="mk-empty" style="margin:32px 0 64px"><h3>O mural ainda não está aberto</h3>' +
+      '<p>Não há anúncios reais nem cadastro.</p><a class="mk-btn mk-btn-primary" href="../plantoes/?demo=1">Ver demonstração</a></div>';
+    return;
+  }
+  MK.loadJSON('demo/plantoes.json').then(function (d) {
+    var lista = (d && d.plantoes) || [];
+    var campos = [['tipo', 'Tipo'], ['especialidade', 'Especialidade'], ['cidade', 'Cidade']];
+    alvo.innerHTML = '<div class="mk-plantao-filtros">' + campos.map(function (c) {
+      var valores = lista.map(function (p) { return p[c[0]]; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort();
+      return '<label>' + c[1] + '<select data-campo="' + c[0] + '"><option value="">Todos</option>' +
+        valores.map(function (v) { return '<option>' + MK.esc(v) + '</option>'; }).join('') + '</select></label>';
+    }).join('') + '</div><p id="total" role="status"></p><div class="mk-plantao-lista" id="lista"></div>';
+    function desenhar() {
+      var vistos = lista.filter(function (p) {
+        return Array.prototype.every.call(alvo.querySelectorAll('select'), function (s) {
+          return !s.value || p[s.getAttribute('data-campo')] === s.value;
+        });
+      });
+      document.getElementById('total').textContent = MK.plural(vistos.length, 'anúncio fictício', 'anúncios fictícios');
+      document.getElementById('lista').innerHTML = vistos.map(function (p) {
+        return '<article class="mk-card"><span class="mk-tag mk-tag--green">' + MK.esc(p.tipo) + '</span>' +
+          '<h2>' + MK.esc(p.especialidade) + '</h2><p>📍 ' + MK.esc(p.bairro) + ', ' + MK.esc(p.cidade) + '</p>' +
+          '<p>📅 ' + MK.esc(p.data.split('-').reverse().join('/')) + ' · ' + MK.esc(p.turno) + '</p><p>' + MK.esc(p.observacao) + '</p></article>';
+      }).join('');
+    }
+    alvo.addEventListener('change', desenhar);
+    desenhar();
+  });
+})();
+</script>
+</body>
+</html>

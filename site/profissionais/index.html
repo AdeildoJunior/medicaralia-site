@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Profissionais de saúde — Busque por especialidade, cidade e bairro | Medicaralia</title>
-  <meta name="description" content="Encontre médicos, dentistas, psicólogos, nutricionistas e outros profissionais de saúde por especialidade, cidade e bairro. Veja no mapa e fale direto pelo WhatsApp." />
+  <meta name="description" content="Encontre médicos, dentistas, psicólogos, nutricionistas e outros profissionais de saúde por especialidade, cidade e bairro. Veja no mapa." />
   <link rel="canonical" href="https://medicaralia.com.br/profissionais/" />
   <link rel="stylesheet" href="../assets/mk.css" />
   <link rel="manifest" href="../site.webmanifest" />
@@ -14,7 +14,7 @@
 
 <div class="mk-demo-bar" role="status">
   <div class="mk-wrap">
-    <strong>Prévia do site.</strong> Os profissionais exibidos são fictícios, criados apenas para demonstrar o funcionamento. Nenhum é uma pessoa real e nenhum contato é válido.
+    <strong>Pré-lançamento.</strong> Ainda não há profissionais publicados e o cadastro não está aberto.
   </div>
 </div>
 
@@ -28,9 +28,10 @@
       <nav class="mk-nav" aria-label="Navegação principal">
         <a href="../" class="mk-nav-link">Início</a>
         <a href="../profissionais/" class="mk-nav-link" aria-current="page">Profissionais</a>
+        <a href="../plantoes/" class="mk-nav-link">Plantões</a>
         <a href="../sobre/" class="mk-nav-link">Sobre</a>
       </nav>
-      <a href="../cadastro/" class="mk-btn mk-btn-primary">Cadastre-se grátis</a>
+      <a href="../cadastro/" class="mk-btn mk-btn-primary">Conheça o piloto</a>
     </div>
   </div>
 </header>
@@ -43,7 +44,7 @@
       <span>Profissionais</span>
     </nav>
     <h1 id="dir-titulo">Profissionais de saúde</h1>
-    <p id="dir-subtitulo">Filtre por especialidade, cidade e bairro. Veja a localização no mapa e fale direto com o profissional.</p>
+    <p id="dir-subtitulo">Filtre por especialidade, cidade e bairro. Veja a localização no mapa.</p>
   </div>
 </div>
 
@@ -158,7 +159,7 @@
       <div class="mk-footer-col">
         <h4>Para profissionais</h4>
         <div class="mk-footer-links">
-          <a href="../cadastro/">Cadastrar meu perfil</a>
+          <a href="../cadastro/">Programa de fundadores</a>
           <a href="../sobre/#planos">Planos</a>
         </div>
       </div>
@@ -219,6 +220,7 @@
     if (f.bairro) p.set('bairro', f.bairro);
     if (f.online) p.set('online', '1');
     if (f.convenio) p.set('convenio', '1');
+    if (MK.demo) p.set('demo', '1');
     var qs = p.toString();
     history.replaceState(null, '', qs ? '?' + qs : location.pathname);
   }
@@ -317,7 +319,7 @@
         '</div>' +
         '<div class="mk-result-side">' +
           '<a class="mk-btn mk-btn-primary" href="' + perfil + '">Ver perfil</a>' +
-          '<a class="mk-btn mk-btn-wa" href="' + MK.whatsappURL(p.whatsapp, MK.mensagemProfissional(p)) + '" target="_blank" rel="noopener">WhatsApp</a>' +
+          (MK.whatsappURL(p.whatsapp) ? '<a class="mk-btn mk-btn-wa" href="' + MK.whatsappURL(p.whatsapp, MK.mensagemProfissional(p)) + '" target="_blank" rel="noopener">WhatsApp</a>' : '') +
         '</div>' +
       '</article>';
   }
@@ -330,7 +332,12 @@
       ? '<strong>' + resultados.length + '</strong> ' + (resultados.length === 1 ? 'profissional encontrado' : 'profissionais encontrados')
       : 'Nenhum profissional encontrado';
 
-    if (!resultados.length) {
+    if (!estado.base.profissionais.length) {
+      el.contagem.textContent = 'Nenhum profissional publicado ainda';
+      el.lista.innerHTML = '<div class="mk-empty"><h3>Estamos em pré-lançamento</h3>' +
+        '<p>Os primeiros perfis aparecerão aqui após autorização do titular e conferência do registro.</p>' +
+        '<a class="mk-btn mk-btn-primary" href="?demo=1">Ver demonstração com dados fictícios</a></div>';
+    } else if (!resultados.length) {
       el.lista.innerHTML =
         '<div class="mk-empty">' +
           '<div class="mk-empty-icon" aria-hidden="true">🔍</div>' +

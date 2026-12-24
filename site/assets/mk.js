@@ -25,14 +25,27 @@
 
   MK.raiz = descobrirRaiz();
 
+  /* Demonstração: só com ?demo=1. Sem o parâmetro, o site lê apenas dados reais. */
+  MK.demo = new URLSearchParams(global.location.search).get('demo') === '1';
+
+  function manterDemo(url) {
+    if (!MK.demo) return url;
+    var u = new URL(url, global.location.href);
+    u.searchParams.set('demo', '1');
+    return u.pathname + u.search + u.hash;
+  }
+
   /* Monta uma URL interna a partir da raiz do site. */
   MK.url = function (caminho) {
-    return MK.raiz + String(caminho || '').replace(/^\//, '');
+    return manterDemo(MK.raiz + String(caminho || '').replace(/^\//, ''));
   };
 
   /* ---------- Configuração ---------- */
   MK.config = {
-    whatsappPlataforma: '5521900000000',
+    /* Canais desligados até o titular aprovar um contato oficial. Não preencher
+       com número de exemplo: um número inventado pode ser de um terceiro. */
+    whatsappPlataforma: '',
+    contatoLiberado: false,
     dataBase: MK.raiz + 'data/',
     leafletCSS: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
     leafletJS: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
@@ -83,29 +96,57 @@
     return cache[arquivo];
   };
 
+  /* Totais e cidades saem dos próprios perfis: publicar alguém é editar um arquivo só. */
   MK.carregarBase = function () {
+    var pasta = MK.demo ? 'demo/' : '';
     return Promise.all([
-      MK.loadJSON('profissionais.json'),
-      MK.loadJSON('especialidades.json'),
-      MK.loadJSON('cidades.json')
+      MK.loadJSON(pasta + 'profissionais.json'),
+      MK.loadJSON('especialidades.json')
     ]).then(function (r) {
-      return {
-        profissionais: (r[0] && r[0].profissionais ? r[0].profissionais : []).filter(function (p) { return p.ativo !== false; }),
-        especialidades: (r[1] && r[1].especialidades) || [],
-        cidades: (r[2] && r[2].cidades) || []
-      };
+      var profs = ((r[0] && r[0].profissionais) || []).filter(function (p) { return p.ativo !== false; });
+      var especialidades = ((r[1] && r[1].especialidades) || []).map(function (e) {
+        var n = profs.filter(function (p) { return p.especialidade_slug === e.slug; }).length;
+        return { slug: e.slug, nome: e.nome, icone: e.icone, total: n,
+                 count: n ? MK.plural(n, 'profissional', 'profissionais') : '' };
+      });
+      var cidades = [];
+      profs.forEach(function (p) {
+        var c = cidades.filter(function (x) { return x.slug === p.cidade_slug; })[0];
+        if (!c) { c = { slug: p.cidade_slug, nome: p.cidade, estado: p.estado, total: 0, bairros: [] }; cidades.push(c); }
+        c.total++;
+        if (c.bairros.indexOf(p.bairro) === -1) c.bairros.push(p.bairro);
+      });
+      return { profissionais: profs, especialidades: especialidades, cidades: cidades };
     });
   };
 
   /* ---------- WhatsApp ---------- */
+  /* Devolve '' quando não há contato válido: quem chama não desenha o botão. */
   MK.whatsappURL = function (numero, mensagem) {
-    var n = String(numero || MK.config.whatsappPlataforma).replace(/\D/g, '');
+    var n = String(numero || '').replace(/\D/g, '');
+    if (MK.demo || !MK.config.contatoLiberado || !n) return '';
     return 'https://wa.me/' + n + '?text=' + encodeURIComponent(mensagem || '');
   };
 
   MK.mensagemProfissional = function (p) {
     return 'Olá, ' + (p.nome || '') + '! Encontrei seu perfil na Medicaralia e gostaria de agendar um atendimento de '
       + (p.especialidade || 'saúde') + '. Pode me passar os horários disponíveis?';
+  };
+
+  /* ---------- Horários ----------
+     p.agenda = { seg: ['09:00'], ... }. Horário é preferência: quem confirma é o profissional. */
+  var DIAS = [['seg', 'Segunda'], ['ter', 'Terça'], ['qua', 'Quarta'], ['qui', 'Quinta'],
+              ['sex', 'Sexta'], ['sab', 'Sábado'], ['dom', 'Domingo']];
+  MK.agendaHTML = function (p) {
+    var linhas = DIAS.filter(function (d) { return ((p.agenda || {})[d[0]] || []).length; }).map(function (d) {
+      return '<div class="mk-agenda-dia"><strong>' + d[1] + '</strong><div>' + p.agenda[d[0]].map(function (h) {
+        return '<button type="button" class="mk-slot" aria-pressed="false" data-mk-slot="' +
+          MK.esc(d[1] + ' às ' + h) + '">' + MK.esc(h) + '</button>';
+      }).join('') + '</div></div>';
+    }).join('');
+    if (!linhas) return '';
+    return '<div class="mk-card"><h2>Horários de atendimento</h2>' + linhas +
+      '<p id="mk-slot-aviso" role="status">O horário escolhido é uma preferência; o profissional confirma.</p></div>';
   };
 
   /* ---------- Filtragem ---------- */
@@ -264,6 +305,24 @@
   };
 
   document.addEventListener('DOMContentLoaded', MK.anoAtual);
+
+  if (MK.demo) {
+    var robots = document.createElement('meta');
+    robots.name = 'robots';
+    robots.content = 'noindex';
+    document.head.appendChild(robots);
+    document.addEventListener('DOMContentLoaded', function () {
+      var barra = document.querySelector('.mk-demo-bar .mk-wrap');
+      if (barra) barra.innerHTML = '<strong>Demonstração.</strong> Todos os profissionais abaixo são fictícios. ' +
+        'Não há contato nem agendamento. <a href="' + MK.raiz + '"><u>Sair da demonstração</u></a>';
+    });
+    /* Os links relativos do HTML continuam na demonstração. */
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || a.closest('.mk-demo-bar') || a.origin !== global.location.origin) return;
+      a.href = manterDemo(a.href);
+    }, true);
+  }
 
   global.MK = MK;
 })(window);

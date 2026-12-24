@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Medicaralia — Encontre profissionais de saúde perto de você</title>
-  <meta name="description" content="Diretório de médicos e profissionais de saúde. Busque por especialidade, cidade e bairro. Contato direto pelo WhatsApp." />
+  <meta name="description" content="Diretório de médicos e profissionais de saúde. Busque por especialidade, cidade e bairro. Contato direto, após o lançamento." />
   <link rel="canonical" href="https://medicaralia.com.br/" />
 
   <script type="application/ld+json">
@@ -32,7 +32,7 @@
 <!-- ===== Header ===== -->
 <div class="mk-demo-bar" role="status">
   <div class="mk-wrap">
-    <strong>Prévia do site.</strong> Os profissionais exibidos são fictícios, criados apenas para demonstrar o funcionamento. Nenhum é uma pessoa real e nenhum contato é válido.
+    <strong>Pré-lançamento.</strong> Ainda não há profissionais publicados e o cadastro não está aberto.
   </div>
 </div>
 
@@ -46,6 +46,7 @@
       <nav class="mk-nav" aria-label="Navegação principal">
         <a href="./" class="mk-nav-link">Início</a>
         <a href="profissionais/" class="mk-nav-link">Profissionais</a>
+        <a href="plantoes/" class="mk-nav-link">Plantões</a>
         <a href="sobre/" class="mk-nav-link">Sobre</a>
       </nav>
       <a href="cadastro/" class="mk-btn mk-btn-primary">Conheça o piloto</a>
@@ -89,15 +90,15 @@
           </div>
           <div class="mk-search-hint" aria-label="Sugestões rápidas">
             Exemplos:
-            <a href="profissionais/?esp=cardiologia">Cardiologia</a>
-            <a href="profissionais/?esp=pediatria">Pediatria</a>
-            <a href="profissionais/?esp=dermatologia">Dermatologia</a>
+            <a href="profissionais/?especialidade=cardiologia">Cardiologia</a>
+            <a href="profissionais/?especialidade=pediatria">Pediatria</a>
+            <a href="profissionais/?especialidade=dermatologia">Dermatologia</a>
           </div>
         </div>
       </div>
 
       <!-- Estatísticas -->
-      <div class="mk-hero-aside" aria-label="Números da plataforma">
+      <div class="mk-hero-aside" aria-label="Situação da plataforma">
         <div class="mk-stat-card">
           <div class="mk-stat-icon" aria-hidden="true">🩺</div>
           <div>
@@ -148,8 +149,8 @@
   <div class="mk-wrap">
     <div class="mk-section-head">
       <div class="mk-section-kicker">Profissionais</div>
-      <h2 class="mk-section-title" id="prof-title">Conheça nossos profissionais</h2>
-      <p class="mk-section-sub">Contato direto pelo WhatsApp. Sem taxas, sem intermediários.</p>
+      <h2 class="mk-section-title" id="prof-title">Profissionais publicados</h2>
+      <p class="mk-section-sub">Só entram perfis reais, autorizados pelo titular e com registro conferido.</p>
     </div>
     <div class="mk-prof-grid" id="prof-grid">
       <!-- Renderizado via JS a partir de data/profissionais.json -->
@@ -161,7 +162,7 @@
 </section>
 
 <!-- ===== Mapa ===== -->
-<section class="mk-section" aria-labelledby="mapa-title">
+<section class="mk-section" id="secao-mapa" aria-labelledby="mapa-title">
   <div class="mk-wrap">
     <div class="mk-section-head">
       <div class="mk-section-kicker">No mapa</div>
@@ -199,7 +200,7 @@
       <div class="mk-step">
         <div class="mk-step-num" aria-hidden="true">3</div>
         <h3>Entre em contato direto</h3>
-        <p>Use o botão de WhatsApp para falar diretamente com o profissional e agendar sua consulta.</p>
+        <p>Após o lançamento, o agendamento será feito diretamente com o profissional, pelo canal que ele autorizar.</p>
       </div>
     </div>
   </div>
@@ -218,27 +219,27 @@
         </p>
         <ul class="mk-pro-list">
           <li>Página de perfil com sua especialidade, bairro e serviços</li>
-          <li>Botão de WhatsApp para pacientes entrarem em contato direto</li>
-          <li>Cadastro gratuito no lançamento — sem taxa de adesão</li>
+          <li>Contato direto do paciente pelo canal que você autorizar</li>
+          <li>Perfil básico gratuito previsto para o lançamento</li>
           <li>Você aparece nas buscas por especialidade e cidade</li>
           <li>Seus dados são protegidos e você controla o que é exibido</li>
         </ul>
         <a href="cadastro/" class="mk-btn mk-btn-wa">
-          Quero me cadastrar gratuitamente
+          Conhecer o programa
         </a>
-        <p class="mk-pro-note">Cadastro 100% gratuito durante o período de lançamento.</p>
+        <p class="mk-pro-note">Cadastro ainda fechado.</p>
       </div>
 
       <div class="mk-pro-visual" aria-hidden="true">
         <div class="mk-mini-profile">
           <div class="mk-mini-avatar">👩‍⚕️</div>
           <div>
-            <div class="mk-mini-name">Dra. Ana Beatriz</div>
-            <div class="mk-mini-esp">Cardiologista · Botafogo, RJ</div>
+            <div class="mk-mini-name">Perfil de exemplo</div>
+            <div class="mk-mini-esp">Especialidade · Bairro, UF</div>
           </div>
         </div>
         <div class="mk-mini-tags">
-          <span class="mk-mini-tag mk-mini-tag--green">✓ Perfil ativo</span>
+          <span class="mk-mini-tag mk-mini-tag--green">Ilustração</span>
           <span class="mk-mini-tag">Consulta</span>
           <span class="mk-mini-tag">ECG</span>
           <span class="mk-mini-tag">Prevenção cardiovascular</span>
@@ -265,7 +266,7 @@
         </button>
         <div class="mk-faq-body" role="region">
           <div class="mk-faq-body-inner">
-            Sim. Durante o período de lançamento, o cadastro é totalmente gratuito.
+            O cadastro ainda não está aberto. A previsão é oferecer perfil básico gratuito no lançamento.
             No futuro poderemos oferecer planos com recursos adicionais, mas o cadastro básico continuará acessível.
           </div>
         </div>
@@ -278,21 +279,19 @@
         </button>
         <div class="mk-faq-body" role="region">
           <div class="mk-faq-body-inner">
-            Pelo WhatsApp. O perfil de cada profissional tem um botão direto para conversa.
-            Não há intermediário — o contato é feito diretamente entre paciente e profissional.
+            Ainda não há contato pelo site. Após o lançamento, será direto entre paciente e profissional, pelo canal que o profissional autorizar.
           </div>
         </div>
       </div>
 
       <div class="mk-faq-item">
         <button class="mk-faq-btn" aria-expanded="false">
-          As informações exibidas respeitam as normas do CFM?
+          Como tratamos a publicidade em saúde?
           <span class="mk-faq-icon" aria-hidden="true">+</span>
         </button>
         <div class="mk-faq-body" role="region">
           <div class="mk-faq-body-inner">
-            Sim. Exibimos apenas informações informativas: especialidade, cidade, formação, serviços e canais de contato.
-            Não são feitas promessas de resultados, rankings de qualidade ou comparações entre profissionais.
+            O objetivo é seguir as normas de publicidade de cada conselho: sem promessa de resultado, ranking ou comparação. Cada perfil será revisado antes de publicar.
           </div>
         </div>
       </div>
@@ -304,8 +303,7 @@
         </button>
         <div class="mk-faq-body" role="region">
           <div class="mk-faq-body-inner">
-            Coletamos apenas os dados necessários para montar o perfil público, com seu consentimento expresso.
-            Não compartilhamos dados pessoais com terceiros. Agimos em conformidade com a LGPD.
+            Nesta fase o site não recebe cadastro. No lançamento, a coleta será a mínima, com consentimento expresso e política de privacidade publicada.
           </div>
         </div>
       </div>
@@ -318,7 +316,7 @@
         <div class="mk-faq-body" role="region">
           <div class="mk-faq-body-inner">
             Não. Somos um diretório e plataforma de visibilidade para profissionais de saúde.
-            Não intermediamos consultas, não definimos preços e não gerenciamos agendamentos diretamente.
+            Não intermediamos consultas, não definimos preços e não gerenciamos agendas.
           </div>
         </div>
       </div>
@@ -338,7 +336,7 @@
         </div>
         <p class="mk-footer-desc">
           Plataforma de visibilidade para profissionais de saúde em início de carreira.
-          Busca por especialidade, cidade e bairro. Contato direto pelo WhatsApp.
+          Busca por especialidade, cidade e bairro. Contato direto, após o lançamento.
         </p>
         <p class="mk-footer-aviso">
           As informações apresentadas têm caráter informativo e não substituem consulta médica profissional.
@@ -349,7 +347,7 @@
         <ul class="mk-footer-links">
           <li><a href="./">Início</a></li>
           <li><a href="profissionais/">Profissionais</a></li>
-          <li><a href="cadastro/">Cadastre-se</a></li>
+          <li><a href="cadastro/">Programa de fundadores</a></li>
           <li><a href="sobre/">Sobre</a></li>
         </ul>
       </div>
@@ -358,7 +356,7 @@
         <ul class="mk-footer-links">
           <li><a href="sobre/#privacidade">Política de Privacidade</a></li>
           <li><a href="sobre/#termos">Termos de Uso</a></li>
-          <li><a href="mailto:contato@medicaralia.com.br">contato@medicaralia.com.br</a></li>
+          <li><a href="profissionais/?demo=1">Ver demonstração</a></li>
         </ul>
       </div>
     </div>
@@ -380,8 +378,9 @@
     var p = new URLSearchParams();
     if (esp) p.set('especialidade', esp);
     if (cidade) p.set('cidade', cidade);
+    if (MK.demo) p.set('demo', '1');
     var qs = p.toString();
-    return MK.url('profissionais/') + (qs ? '?' + qs : '');
+    return MK.raiz + 'profissionais/' + (qs ? '?' + qs : '');
   }
 
   function initBusca(base) {
@@ -408,6 +407,9 @@
       el.addEventListener('keydown', function (e) { if (e.key === 'Enter') buscar(); });
     });
 
+    if (!base.profissionais.length) {
+      document.querySelectorAll('.mk-stat-card').forEach(function (c) { c.hidden = true; });
+    }
     document.getElementById('stat-prof').textContent = base.profissionais.length || '\u2014';
     document.getElementById('stat-esp').textContent = base.especialidades.length || '\u2014';
     document.getElementById('stat-cid').textContent = base.cidades.length || '\u2014';
@@ -417,7 +419,7 @@
     var grid = document.getElementById('esp-grid');
     if (!grid) return;
     grid.innerHTML = base.especialidades.slice(0, 8).map(function (e) {
-      return '<a class="mk-esp-card" href="profissionais/?especialidade=' + encodeURIComponent(e.slug) + '"' +
+      return '<a class="mk-esp-card" href="' + MK.url('profissionais/') + (MK.demo ? '&' : '?') + 'especialidade=' + encodeURIComponent(e.slug) + '"' +
              ' aria-label="Ver profissionais de ' + MK.esc(e.nome) + '">' +
              '<div class="mk-esp-icon" aria-hidden="true">' + MK.esc(e.icone) + '</div>' +
              '<div class="mk-esp-name">' + MK.esc(e.nome) + '</div>' +
@@ -431,9 +433,10 @@
     if (!grid) return;
 
     var lista = base.profissionais.slice(0, 3);
+    if (!base.profissionais.length) document.getElementById('secao-mapa').hidden = true;
     if (!lista.length) {
       grid.innerHTML = '<p style="color:var(--mk-muted);text-align:center;grid-column:1/-1">' +
-        'Nenhum profissional cadastrado ainda. <a href="cadastro/" style="color:var(--mk-accent-dark)">Seja o primeiro!</a></p>';
+        'Ainda não há profissionais publicados. <a href="profissionais/?demo=1" style="color:var(--mk-accent-dark)"><u>Veja como a busca funcionará (dados fictícios)</u></a>.</p>';
       return;
     }
 
@@ -457,8 +460,8 @@
           '</div>' +
           '<div class="mk-prof-footer">' +
             '<a href="' + perfil + '" class="mk-btn mk-btn-ghost">Ver perfil</a>' +
-            '<a href="' + MK.whatsappURL(p.whatsapp, MK.mensagemProfissional(p)) + '" class="mk-btn mk-btn-wa"' +
-            ' target="_blank" rel="noopener" aria-label="WhatsApp de ' + MK.esc(p.nome) + '">WhatsApp</a>' +
+            (MK.whatsappURL(p.whatsapp) ? '<a href="' + MK.whatsappURL(p.whatsapp, MK.mensagemProfissional(p)) + '" class="mk-btn mk-btn-wa"' +
+            ' target="_blank" rel="noopener" aria-label="WhatsApp de ' + MK.esc(p.nome) + '">WhatsApp</a>' : '') +
           '</div>' +
         '</div>';
     }).join('');

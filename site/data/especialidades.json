@@ -1,104 +1,75 @@
 {
-  "versao": "1.1",
-  "geradoEm": "2026-09-04",
+  "versao": "2.0",
   "especialidades": [
     {
       "slug": "clinica-geral",
       "nome": "Clínica Geral",
-      "icone": "🩺",
-      "count": "2 profissionais",
-      "total": 2
+      "icone": "🩺"
     },
     {
       "slug": "pediatria",
       "nome": "Pediatria",
-      "icone": "👶",
-      "count": "2 profissionais",
-      "total": 2
+      "icone": "👶"
     },
     {
       "slug": "cardiologia",
       "nome": "Cardiologia",
-      "icone": "❤️",
-      "count": "1 profissional",
-      "total": 1
+      "icone": "❤️"
     },
     {
       "slug": "dermatologia",
       "nome": "Dermatologia",
-      "icone": "🌿",
-      "count": "1 profissional",
-      "total": 1
+      "icone": "🌿"
     },
     {
       "slug": "endocrinologia",
       "nome": "Endocrinologia",
-      "icone": "🔬",
-      "count": "1 profissional",
-      "total": 1
+      "icone": "🔬"
     },
     {
       "slug": "fisioterapia",
       "nome": "Fisioterapia",
-      "icone": "🤸",
-      "count": "1 profissional",
-      "total": 1
+      "icone": "🤸"
     },
     {
       "slug": "ginecologia",
       "nome": "Ginecologia e Obstetrícia",
-      "icone": "🌸",
-      "count": "1 profissional",
-      "total": 1
+      "icone": "🌸"
     },
     {
       "slug": "neurologia",
       "nome": "Neurologia",
-      "icone": "⚡",
-      "count": "1 profissional",
-      "total": 1
+      "icone": "⚡"
     },
     {
       "slug": "nutricao",
       "nome": "Nutrição",
-      "icone": "🥗",
-      "count": "1 profissional",
-      "total": 1
+      "icone": "🥗"
     },
     {
       "slug": "odontologia",
       "nome": "Odontologia",
-      "icone": "🦷",
-      "count": "1 profissional",
-      "total": 1
+      "icone": "🦷"
     },
     {
       "slug": "oftalmologia",
       "nome": "Oftalmologia",
-      "icone": "👁️",
-      "count": "1 profissional",
-      "total": 1
+      "icone": "👁️"
     },
     {
       "slug": "ortopedia",
       "nome": "Ortopedia",
-      "icone": "🦴",
-      "count": "1 profissional",
-      "total": 1
+      "icone": "🦴"
     },
     {
       "slug": "psicologia",
       "nome": "Psicologia",
-      "icone": "💬",
-      "count": "1 profissional",
-      "total": 1
+      "icone": "💬"
     },
     {
       "slug": "psiquiatria",
       "nome": "Psiquiatria",
-      "icone": "🧠",
-      "count": "1 profissional",
-      "total": 1
+      "icone": "🧠"
     }
   ]
 }

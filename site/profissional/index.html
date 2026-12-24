@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Perfil do profissional | Medicaralia</title>
-  <meta name="description" content="Perfil de profissional de saúde na Medicaralia: especialidade, formação, serviços, local de atendimento e contato direto por WhatsApp." />
+  <meta name="description" content="Perfil de profissional de saúde na Medicaralia: especialidade, formação, serviços, local de atendimento." />
   <meta name="robots" content="noindex, follow" />
   <link rel="stylesheet" href="../assets/mk.css" />
   <link rel="manifest" href="../site.webmanifest" />
@@ -14,7 +14,7 @@
 
 <div class="mk-demo-bar" role="status">
   <div class="mk-wrap">
-    <strong>Prévia do site.</strong> Os profissionais exibidos são fictícios, criados apenas para demonstrar o funcionamento. Nenhum é uma pessoa real e nenhum contato é válido.
+    <strong>Pré-lançamento.</strong> Ainda não há profissionais publicados e o cadastro não está aberto.
   </div>
 </div>
 
@@ -28,9 +28,10 @@
       <nav class="mk-nav" aria-label="Navegação principal">
         <a href="../" class="mk-nav-link">Início</a>
         <a href="../profissionais/" class="mk-nav-link">Profissionais</a>
+        <a href="../plantoes/" class="mk-nav-link">Plantões</a>
         <a href="../sobre/" class="mk-nav-link">Sobre</a>
       </nav>
-      <a href="../cadastro/" class="mk-btn mk-btn-primary">Cadastre-se grátis</a>
+      <a href="../cadastro/" class="mk-btn mk-btn-primary">Conheça o piloto</a>
     </div>
   </div>
 </header>
@@ -78,7 +79,7 @@
       <div class="mk-footer-col">
         <h4>Para profissionais</h4>
         <div class="mk-footer-links">
-          <a href="../cadastro/">Cadastrar meu perfil</a>
+          <a href="../cadastro/">Programa de fundadores</a>
           <a href="../sobre/#planos">Planos</a>
         </div>
       </div>
@@ -91,6 +92,14 @@
 </footer>
 
 <script src="../assets/mk.js"></script>
+<script>
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-mk-slot]');
+  if (!b) return;
+  document.querySelectorAll('[data-mk-slot]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+  document.getElementById('mk-slot-aviso').textContent = 'Preferência: ' + b.getAttribute('data-mk-slot') + '. O agendamento ainda não está aberto; nada foi enviado.';
+});
+</script>
 <script>
 (function () {
   'use strict';
@@ -166,6 +175,8 @@
           '<p style="margin-top:16px;font-size:.8rem">Os valores e serviços são informados pelo próprio profissional e podem variar conforme o caso. Confirme no contato direto.</p>' +
         '</div>' +
 
+        MK.agendaHTML(p) +
+
         '<div class="mk-card">' +
           '<h2>Local de atendimento</h2>' +
           '<p>' + MK.esc(p.bairro) + ', ' + MK.esc(p.cidade) + '/' + MK.esc(p.estado) + ' — o endereço completo é combinado diretamente com o profissional.</p>' +
@@ -203,7 +214,8 @@
             (p.horarios ? '<div><dt>Horários</dt><dd>' + MK.esc(p.horarios) + '</dd></div>' : '') +
           '</dl>' +
           '<div class="mk-aside-cta">' +
-            '<a class="mk-btn mk-btn-wa" href="' + wa + '" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>' +
+            (wa ? '<a class="mk-btn mk-btn-wa" href="' + wa + '" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>'
+                : '<p class="mk-aviso">' + (MK.demo ? 'Perfil fictício: sem contato nem agendamento.' : 'Agendamento ainda não disponível.') + '</p>') +
             '<a class="mk-btn mk-btn-ghost" href="../profissionais/?especialidade=' + encodeURIComponent(p.especialidade_slug) + '">Ver outros de ' + MK.esc(p.especialidade) + '</a>' +
           '</div>' +
           '<p class="mk-aviso" style="margin-top:16px">A Medicaralia conecta você ao profissional. O agendamento, o valor e a conduta clínica são de responsabilidade dele. Esta página não substitui uma consulta.</p>' +
@@ -224,7 +236,7 @@
       address: { '@type': 'PostalAddress', addressLocality: p.cidade, addressRegion: p.estado, addressCountry: 'BR' },
       areaServed: p.cidade
     });
-    document.head.appendChild(ld);
+    if (!MK.demo) document.head.appendChild(ld);
 
     // mapa do local
     var node = document.getElementById('perfil-mapa');
