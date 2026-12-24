@@ -109,8 +109,8 @@
       document.getElementById('total').textContent = MK.plural(vistos.length, 'anúncio fictício', 'anúncios fictícios');
       document.getElementById('lista').innerHTML = vistos.map(function (p) {
         return '<article class="mk-card"><span class="mk-tag mk-tag--green">' + MK.esc(p.tipo) + '</span>' +
-          '<h2>' + MK.esc(p.especialidade) + '</h2><p>📍 ' + MK.esc(p.bairro) + ', ' + MK.esc(p.cidade) + '</p>' +
-          '<p>📅 ' + MK.esc(p.data.split('-').reverse().join('/')) + ' · ' + MK.esc(p.turno) + '</p><p>' + MK.esc(p.observacao) + '</p></article>';
+          '<h2>' + MK.esc(p.especialidade) + '</h2><p>' + MK.esc(p.bairro) + ', ' + MK.esc(p.cidade) + '</p>' +
+          '<p>' + MK.esc(p.data.split('-').reverse().join('/')) + ' · ' + MK.esc(p.turno) + '</p><p>' + MK.esc(p.observacao) + '</p></article>';
       }).join('');
     }
     alvo.addEventListener('change', desenhar);
