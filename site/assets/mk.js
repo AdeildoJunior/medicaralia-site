@@ -324,5 +324,6 @@
     }, true);
   }
 
+  MK.initials = function(nome) { return String(nome || '').trim().split(/\s+/).filter(Boolean).slice(0,2).map(function(w) { return w.charAt(0).toUpperCase(); }).join('') || 'P'; };
   global.MK = MK;
 })(window);
