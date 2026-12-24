@@ -319,12 +319,12 @@
 
     return '' +
       '<article class="mk-result" data-slug="' + MK.esc(p.slug) + '">' +
-        '<div class="mk-result-avatar" aria-hidden="true">' + MK.esc(p.avatar || '🩺') + '</div>' +
+        '<div class="mk-result-avatar" aria-hidden="true">' + MK.esc(MK.initials(p.nome)) + '</div>' +
         '<div class="mk-result-body">' +
           '<h3 class="mk-result-name"><a href="' + perfil + '">' + MK.esc(p.nome) + '</a></h3>' +
           '<p class="mk-result-esp">' + MK.esc(p.especialidade) + '</p>' +
           (p.registro ? '<p class="mk-result-registro">' + MK.esc(p.registro) + '</p>' : '') +
-          '<p class="mk-result-local">📍 ' + MK.esc(p.bairro) + ', ' + MK.esc(p.cidade) + '/' + MK.esc(p.estado) + '</p>' +
+          '<p class="mk-result-local">' + MK.esc(p.bairro) + ', ' + MK.esc(p.cidade) + '/' + MK.esc(p.estado) + '</p>' +
           '<p class="mk-result-desc">' + MK.esc(p.descricao) + '</p>' +
           '<div class="mk-prof-tags">' + tags.join('') + '</div>' +
         '</div>' +
@@ -351,7 +351,7 @@
     } else if (!resultados.length) {
       el.lista.innerHTML =
         '<div class="mk-empty">' +
-          '<div class="mk-empty-icon" aria-hidden="true">🔍</div>' +
+          '' +
           '<h3>Nenhum profissional com esses filtros</h3>' +
           '<p>Ainda estamos crescendo. Tente ampliar a busca ou remover algum filtro.</p>' +
           '<button type="button" class="mk-btn mk-btn-primary" id="empty-limpar">Limpar filtros</button>' +
@@ -422,7 +422,7 @@
       montarMapaGrande(MK.ordenar(MK.filtrar(estado.base.profissionais, estado.filtros), estado.ordem));
     }).catch(function (err) {
       el.mapaGrande.innerHTML = '<div class="mk-empty" style="border:none;background:none">' +
-        '<div class="mk-empty-icon" aria-hidden="true">🗺️</div>' +
+        '' +
         '<h3>Mapa indisponível</h3><p>' + MK.esc(err.message) + ' Tente novamente em instantes.</p></div>';
     });
   }
