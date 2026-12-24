@@ -110,7 +110,7 @@ img { max-width: 100%; display: block; }
   font-weight: 900;
   font-size: 1.1rem;
 }
-.mk-logo-accent { color: var(--mk-accent); }
+.mk-logo-accent { color: var(--mk-accent); margin-left: -10px; }  /* anula o gap: a marca é uma palavra só */
 .mk-nav {
   display: flex;
   align-items: center;
