@@ -47,8 +47,8 @@
     whatsappPlataforma: '',
     contatoLiberado: false,
     dataBase: MK.raiz + 'data/',
-    leafletCSS: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
-    leafletJS: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
+    leafletCSS: MK.raiz + 'assets/vendor/leaflet/leaflet.css',
+    leafletJS: MK.raiz + 'assets/vendor/leaflet/leaflet.js',
     // OpenStreetMap padrão: sem chave de API. (O CARTO, usado no site da SoproLife,
     // passou a exigir API key e carimba "API KEY REQUIRED" nos tiles.)
     tileURL: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
@@ -211,12 +211,10 @@
       var css = document.createElement('link');
       css.rel = 'stylesheet';
       css.href = MK.config.leafletCSS;
-      css.crossOrigin = '';
       document.head.appendChild(css);
 
       var s = document.createElement('script');
       s.src = MK.config.leafletJS;
-      s.crossOrigin = '';
       s.onload = function () { finalizar(resolve, global.L); };
       s.onerror = function () {
         leafletPromise = null;
@@ -234,68 +232,7 @@
     }).addTo(mapa);
   };
 
-  MK.pinIcon = function (ativo) {
-    return global.L.divIcon({
-      className: 'mk-map-pin-wrap' + (ativo ? ' is-active' : ''),
-      html: '<span class="mk-map-pin" aria-hidden="true"></span>',
-      iconSize: [20, 20],
-      iconAnchor: [10, 20],
-      popupAnchor: [0, -18]
-    });
-  };
-
-  /* Cria um mapa com os profissionais recebidos.
-     opcoes: { estatico: bool, padding: [x,y], aoClicar: fn(profissional) } */
-  MK.montarMapa = function (node, profissionais, opcoes) {
-    opcoes = opcoes || {};
-    if (!node || !global.L) return null;
-
-    var comCoord = (profissionais || []).filter(function (p) {
-      return typeof p.lat === 'number' && typeof p.lng === 'number';
-    });
-
-    var mapa = global.L.map(node, opcoes.estatico ? {
-      zoomControl: false, attributionControl: false, dragging: false,
-      scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false,
-      keyboard: false, touchZoom: false
-    } : {
-      zoomControl: true, attributionControl: true, scrollWheelZoom: false
-    });
-
-    MK.criarTiles(mapa);
-
-    if (!comCoord.length) {
-      mapa.setView([-15.78, -47.93], 4);
-      return { mapa: mapa, marcadores: [] };
-    }
-
-    var bounds = [];
-    var marcadores = comCoord.map(function (p) {
-      var m = global.L.marker([p.lat, p.lng], { icon: MK.pinIcon(false) }).addTo(mapa);
-      m.bindPopup(
-        '<div class="mk-map-pop">' +
-        '<div class="mk-map-pop-name">' + MK.esc(p.nome) + '</div>' +
-        '<div class="mk-map-pop-esp">' + MK.esc(p.especialidade) + '</div>' +
-        '<div style="font-size:.78rem;color:#5c7a8a;margin-bottom:6px">' +
-        MK.esc(p.bairro) + ' · ' + MK.esc(p.cidade) + '/' + MK.esc(p.estado) + '</div>' +
-        '<a href="' + MK.url('profissional/?p=' + encodeURIComponent(p.slug)) + '">Ver perfil completo →</a>' +
-        '</div>'
-      );
-      if (opcoes.aoClicar) {
-        m.on('click', function () { opcoes.aoClicar(p); });
-      }
-      bounds.push([p.lat, p.lng]);
-      return { marker: m, prof: p };
-    });
-
-    if (bounds.length === 1) {
-      mapa.setView(bounds[0], 14);
-    } else {
-      mapa.fitBounds(bounds, { padding: opcoes.padding || [30, 30], maxZoom: 13 });
-    }
-
-    return { mapa: mapa, marcadores: marcadores };
-  };
+  /* Pinos, popups e tela ampliada ficam em mapa.js. */
 
   /* ---------- Ano no rodapé ---------- */
   MK.anoAtual = function () {
@@ -305,6 +242,48 @@
   };
 
   document.addEventListener('DOMContentLoaded', MK.anoAtual);
+
+  /* ---------- Menu no celular, atalho de teclado e ajuda ---------- */
+  document.addEventListener('DOMContentLoaded', function () {
+    var topo = document.querySelector('.mk-header'), nav = topo && topo.querySelector('.mk-nav');
+    if (nav) {
+      nav.id = nav.id || 'mk-nav';
+      var cad = topo.querySelector('.mk-header-inner > .mk-btn');
+      if (cad) {
+        var item = document.createElement('a');
+        item.className = 'mk-nav-link mk-nav-cad'; item.href = cad.getAttribute('href'); item.textContent = cad.textContent.trim();
+        nav.append(item);
+      }
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'mk-menu'; b.textContent = 'Menu';
+      b.setAttribute('aria-controls', nav.id); b.setAttribute('aria-expanded', 'false');
+      topo.querySelector('.mk-header-inner').append(b);
+      topo.classList.add('com-menu');
+      var abrir = function (sim) {
+        topo.classList.toggle('menu-aberto', sim);
+        b.setAttribute('aria-expanded', String(sim)); b.textContent = sim ? 'Fechar' : 'Menu';
+      };
+      b.onclick = function () { abrir(!topo.classList.contains('menu-aberto')); };
+      nav.addEventListener('click', function () { abrir(false); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && topo.classList.contains('menu-aberto')) { abrir(false); b.focus(); }
+      });
+      nav.querySelectorAll('a').forEach(function (a) { if (a.pathname === location.pathname) a.setAttribute('aria-current', 'page'); });
+    }
+    var principal = document.querySelector('main');
+    if (principal) {
+      principal.id = principal.id || 'conteudo'; principal.tabIndex = -1;
+      var pular = document.createElement('a');
+      pular.className = 'mk-pular'; pular.href = '#' + principal.id; pular.textContent = 'Pular para o conteúdo';
+      document.body.prepend(pular);
+    }
+    var zap = MK.whatsappURL(MK.config.whatsappPlataforma, 'Olá! Gostaria de informações sobre a Medicaralia.');
+    if (zap) {
+      var ajuda = document.createElement('a');
+      ajuda.className = 'mk-btn mk-btn-primary mk-ajuda'; ajuda.href = zap; ajuda.target = '_blank'; ajuda.rel = 'noopener';
+      ajuda.textContent = 'Falar no WhatsApp'; document.body.append(ajuda);
+    }
+  });
 
   if (MK.demo) {
     var robots = document.createElement('meta');

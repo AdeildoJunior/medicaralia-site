@@ -6,7 +6,7 @@
   <title>Profissionais de saúde — Busque por especialidade, cidade e bairro | Medicaralia</title>
   <meta name="description" content="Encontre médicos, dentistas, psicólogos, nutricionistas e outros profissionais de saúde por especialidade, cidade e bairro. Veja no mapa." />
   <link rel="canonical" href="https://medicaralia.com.br/profissionais/" />
-  <link rel="stylesheet" href="../assets/mk.css" />
+  <link rel="stylesheet" href="../assets/mk.css?v=20261225" />
   <link rel="manifest" href="../site.webmanifest" />
   <meta name="theme-color" content="#39420f" />
   <meta property="og:type" content="website" />
@@ -19,8 +19,9 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="referrer" content="strict-origin" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
-  <link rel="stylesheet" href="../assets/identidade.css" />
-  <link rel="stylesheet" href="../assets/busca.css" />
+  <link rel="stylesheet" href="../assets/identidade.css?v=20261225" />
+  <link rel="stylesheet" href="../assets/busca.css?v=20261225" />
+  <link rel="stylesheet" href="../assets/premium.css?v=20261225" />
 </head>
 <body>
 
@@ -135,18 +136,6 @@
   </div>
 </main>
 
-<!-- Modal do mapa -->
-<div class="mk-map-modal" id="map-modal" role="dialog" aria-modal="true" aria-labelledby="map-modal-title" aria-hidden="true">
-  <div class="mk-map-modal-backdrop" data-map-close="backdrop"></div>
-  <div class="mk-map-modal-box">
-    <div class="mk-map-modal-head">
-      <h2 id="map-modal-title">Mapa dos profissionais</h2>
-      <button type="button" class="mk-map-close" id="fechar-mapa" aria-label="Fechar mapa">&times;</button>
-    </div>
-    <div class="mk-map-modal-canvas" id="mapa-grande"></div>
-  </div>
-</div>
-
 <footer class="mk-footer" aria-label="Rodapé Medicaralia">
   <div class="mk-wrap">
     <div class="mk-footer-grid">
@@ -180,13 +169,14 @@
   </div>
 </footer>
 
-<script src="../assets/mk.js?v=3"></script>
-<script src="../assets/experiencia.js"></script>
+<script src="../assets/mk.js?v=20261225"></script>
+<script src="../assets/mapa.js?v=20261225"></script>
+<script src="../assets/experiencia.js?v=20261225"></script>
 <script>
 (function () {
   'use strict';
 
-  var estado = { base: null, filtros: {}, ordem: 'relevancia', mapaMini: null, mapaGrande: null, ativo: null };
+  var estado = { base: null, filtros: {}, ordem: 'relevancia', mapaMini: null, ativo: null };
 
   var el = {
     q: document.getElementById('f-q'),
@@ -202,10 +192,7 @@
     chips: document.getElementById('chips'),
     titulo: document.getElementById('dir-titulo'),
     mapaMini: document.getElementById('mapa-mini'),
-    mapaGrande: document.getElementById('mapa-grande'),
-    modal: document.getElementById('map-modal'),
     abrirMapa: document.getElementById('abrir-mapa'),
-    fecharMapa: document.getElementById('fechar-mapa'),
     legenda: document.getElementById('map-legenda')
   };
 
@@ -301,6 +288,7 @@
     var itens = [];
     Object.keys(extra).forEach(k=>{
       const field=document.getElementById('ex-'+k);
+      if(!field)return;
       field.value=f[k]||'';
       if(f[k])itens.push({chave:k,texto:extra[k]+' · '+(k==='dia'?f[k].split('-').reverse().join('/'):f[k])});
     });
@@ -318,7 +306,7 @@
   }
 
   /* ---------- Render dos resultados ---------- */
-  function cardResultado(p) {
+  function cardResultado(p, i, lista) {
     var tags = [];
     if (p.atende_online) tags.push('<span class="mk-tag mk-tag--green">Teleconsulta</span>');
     if (p.aceita_convenio) tags.push('<span class="mk-tag">Aceita convênio</span>');
@@ -328,7 +316,7 @@
 
     return '' +
       '<article class="mk-result" data-slug="' + MK.esc(p.slug) + '">' +
-        '<div class="mk-result-avatar" aria-hidden="true">' + MK.esc(MK.initials(p.nome)) + '</div>' +
+        '<div class="mk-result-avatar" aria-hidden="true">' + MK.esc(MK.initials(p.nome)) + (typeof p.lat === 'number' ? '<i>' + lista.slice(0, i + 1).filter(function (x) { return typeof x.lat === 'number'; }).length + '</i>' : '') + '</div>' +
         '<div class="mk-result-body">' +
           '<h3 class="mk-result-name"><a href="' + perfil + '">' + MK.esc(p.nome) + '</a></h3>' +
           '<p class="mk-result-esp">' + MK.esc(p.especialidade) + '</p>' +
@@ -399,27 +387,15 @@
     if (estado.mapaMini) { estado.mapaMini.mapa.remove(); estado.mapaMini = null; }
     el.mapaMini.innerHTML = '';
     estado.mapaMini = MK.montarMapa(el.mapaMini, resultados, {
-      padding: [26, 26],
+      ficticio: MK.demo, perfil: function (p) { return MK.perfil(p, estado.filtros); },
       aoClicar: function (p) { rolarAteCard(p.slug); }
     });
 
-    if (estado.mapaGrande) { estado.mapaGrande.mapa.remove(); estado.mapaGrande = null; }
-    if (el.modal.classList.contains('is-open')) montarMapaGrande(resultados);
-  }
-
-  function montarMapaGrande(resultados) {
-    el.mapaGrande.innerHTML = '';
-    estado.mapaGrande = MK.montarMapa(el.mapaGrande, resultados, { padding: [40, 40] });
-    setTimeout(function () {
-      if (estado.mapaGrande) estado.mapaGrande.mapa.invalidateSize();
-    }, 90);
   }
 
   function destacarNoMapa(slug) {
     if (!estado.mapaMini) return;
-    estado.mapaMini.marcadores.forEach(function (m) {
-      m.marker.setIcon(MK.pinIcon(m.prof.slug === slug));
-    });
+    estado.mapaMini.selecionar(slug, false);
   }
 
   function rolarAteCard(slug) {
@@ -431,22 +407,10 @@
   }
 
   function abrirModal() {
-    el.modal.classList.add('is-open');
-    el.modal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    MK.carregarLeaflet().then(function () {
-      montarMapaGrande(MK.ordenar(MK.filtrar(estado.base.profissionais, estado.filtros), estado.ordem));
-    }).catch(function (err) {
-      el.mapaGrande.innerHTML = '<div class="mk-empty" style="border:none;background:none">' +
-        '' +
-        '<h3>Mapa indisponível</h3><p>' + MK.esc(err.message) + ' Tente novamente em instantes.</p></div>';
+    MK.mapaAmplo(MK.ordenar(MK.filtrar(estado.base.profissionais, estado.filtros), estado.ordem), {
+      ficticio: MK.demo, titulo: 'Onde eles atendem',
+      perfil: function (p) { return MK.perfil(p, estado.filtros); }
     });
-  }
-
-  function fecharModal() {
-    el.modal.classList.remove('is-open');
-    el.modal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
   }
 
   /* ---------- Eventos ---------- */
@@ -496,13 +460,6 @@
     });
 
     el.abrirMapa.addEventListener('click', abrirModal);
-    el.fecharMapa.addEventListener('click', fecharModal);
-    el.modal.addEventListener('click', function (e) {
-      if (e.target.dataset && e.target.dataset.mapClose === 'backdrop') fecharModal();
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && el.modal.classList.contains('is-open')) fecharModal();
-    });
   }
 
   /* ---------- Início ---------- */

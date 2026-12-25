@@ -168,6 +168,7 @@ M.acoes=function(p,f){
 };
 M.detalhes=p=>'<section class="mk-card"><h2>Agenda de demonstração</h2><p>Próximos 14 dias · Horário de Brasília</p>'+M.acoes(p,profileFilter())+
  '<p>'+esc(insurance(p).join(' · ')||'Particular')+'</p></section><section class="mk-card"><h2>Perguntas e opiniões</h2><p>Explore perguntas sobre este perfil e simule uma avaliação privada.</p><div class="actions">'+btn('questions','Perguntar sobre o atendimento',p.id)+btn('review','Avaliar perfil fictício',p.id)+'</div></section>';
+M.slots=p=>slots(p);M.ocupado=(p,t)=>occupied(p,t);
 let dlg,ps=[],editing=null;
 const find=id=>ps.find(p=>p.id===id);
 function show(title,body){
@@ -237,6 +238,9 @@ document.addEventListener('click',async e=>{
 });
 if(M.demo){
  document.documentElement.classList.add('demo');
- M.carregarBase().then(base=>{ps=base.profissionais;if($('#painel')&&location.hash==='#painel')panel()})
+ M.carregarBase().then(base=>{ps=base.profissionais;if($('#painel')&&location.hash==='#painel')panel();
+  /* Horário escolhido na página inicial. */
+  const h=location.hash.match(/^#horario=(\d{4}-\d\d-\d\dT\d\d:\d\d)$/),q=h&&ps.find(p=>p.slug===M.qs('p'));
+  if(q&&slots(q).includes(h[1]))occupied(q,h[1])?agenda(q,true):act('slot',q.id,h[1])})
 }
 })(window.MK);

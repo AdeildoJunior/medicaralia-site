@@ -18,7 +18,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="assets/mk.css" />
+  <link rel="stylesheet" href="assets/mk.css?v=20261225" />
   <link rel="manifest" href="site.webmanifest" />
   <meta name="theme-color" content="#39420f" />
   <meta property="og:type" content="website" />
@@ -31,9 +31,10 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="referrer" content="strict-origin" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <link rel="stylesheet" href="assets/identidade.css" />
-  <link rel="stylesheet" href="assets/busca.css" />
-  <link rel="stylesheet" href="assets/capa.css" />
+  <link rel="stylesheet" href="assets/identidade.css?v=20261225" />
+  <link rel="stylesheet" href="assets/busca.css?v=20261225" />
+  <link rel="stylesheet" href="assets/capa.css?v=20261225" />
+  <link rel="stylesheet" href="assets/premium.css?v=20261225" />
 </head>
 <body>
 
@@ -94,6 +95,54 @@
 </section>
 </div>
 </main>
+<!-- ===== Agendamento e mapa ===== -->
+<section class="mk-section ag" id="agendar" aria-labelledby="ag-titulo">
+  <div class="mk-wrap">
+    <div class="ag-topo">
+      <h2 id="ag-titulo">Seu atendimento, perto de você</h2>
+      <p>Escolha a cidade, o profissional e o horário que prefere. O mapa mostra quem atende em cada bairro.</p>
+      <p class="ag-aviso" id="ag-aviso">Demonstração com perfis fictícios. Nenhum horário real é reservado.</p>
+    </div>
+    <div class="ag-grade">
+      <div class="ag-cartao">
+        <div class="ag-campos">
+          <div class="field"><label for="ag-cidade">Cidade</label><select id="ag-cidade"></select></div>
+          <div class="field"><label for="ag-esp">Especialidade</label><select id="ag-esp"><option value="">Todas as especialidades</option></select></div>
+          <div class="field"><label for="ag-prof">Profissional</label><select id="ag-prof"></select></div>
+        </div>
+        <span class="ag-passo" id="ag-rot-dia">Data</span>
+        <div id="ag-cal" role="group" aria-labelledby="ag-rot-dia"></div>
+        <span class="ag-passo" id="ag-rot-hora">Qual horário você prefere?</span>
+        <div class="ag-horas" id="ag-horas" role="group" aria-labelledby="ag-rot-hora"></div>
+        <div class="ag-resumo" id="ag-resumo" aria-live="polite"></div>
+      </div>
+      <div class="ag-mapa-caixa">
+        <div id="ag-mapa" role="region" aria-label="Mapa dos profissionais">Carregando mapa…</div>
+        <button type="button" class="mk-btn mk-btn-ghost ag-ampliar" id="ag-ampliar">Ampliar mapa</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Formas de atendimento ===== -->
+<section class="mk-section mk-modos" aria-labelledby="modos-titulo">
+  <div class="mk-wrap">
+    <h2 id="modos-titulo">O cuidado vai do jeito que você precisa</h2>
+    <p>Cada profissional informa como atende. Você escolhe o que funciona melhor.</p>
+    <div class="mk-modos-grade">
+      <a class="mk-modo" data-modo href="profissionais/?modo=Presencial">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 43S9 30 9 19a15 15 0 0 1 30 0c0 11-15 24-15 24z"/><circle cx="24" cy="19" r="5.5"/></svg>
+        <h3>No consultório</h3><p>Veja no mapa quem atende no seu bairro ou perto do trabalho.</p><b>Ver atendimento presencial</b></a>
+      <a class="mk-modo" data-modo href="profissionais/?online=1">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="12" width="27" height="24" rx="5"/><path d="m32 21 11-6v18l-11-6"/></svg>
+        <h3>Por vídeo</h3><p>Teleconsulta com quem está em outra cidade, sem sair de casa.</p><b>Ver teleconsulta</b></a>
+      <a class="mk-modo" data-modo href="profissionais/?modo=Domiciliar">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 23 24 8l18 15M11 20v20h26V20"/><path d="M24 35s-7-4.500-7-9a3.800 3.800 0 0 1 7-2 3.800 3.800 0 0 1 7 2c0 4.500-7 9-7 9z"/></svg>
+        <h3>Na sua casa</h3><p>Profissionais que vão até você, para quem precisa de mais conforto.</p><b>Ver atendimento domiciliar</b></a>
+    </div>
+  </div>
+</section>
+
 <!-- ===== Profissionais em destaque ===== -->
 <section class="mk-section mk-section--alt" aria-labelledby="prof-title">
   <div class="mk-wrap">
@@ -107,23 +156,6 @@
     </div>
     <div class="mk-text-center mk-mt-32">
       <a href="profissionais/" class="mk-btn mk-btn-ghost">Ver todos os profissionais</a>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Mapa ===== -->
-<section class="mk-section" id="secao-mapa" aria-labelledby="mapa-title">
-  <div class="mk-wrap">
-    <div class="mk-section-head">
-      
-      <h2 class="mk-section-title" id="mapa-title">Veja quem atende perto de você</h2>
-      <p class="mk-section-sub">A posição é aproximada, por bairro. O endereço exato você combina direto com o profissional.</p>
-    </div>
-    <div class="mk-map-card">
-      <div class="mk-map-canvas" id="home-mapa" style="height:420px">Carregando mapa…</div>
-    </div>
-    <div class="mk-text-center mk-mt-24">
-      <a href="profissionais/" class="mk-btn mk-btn-primary">Buscar com filtros e mapa</a>
     </div>
   </div>
 </section>
@@ -308,8 +340,10 @@
 </footer>
 
 <!-- Canal oficial em preparação; ver programa de fundadores. -->
-<script src="assets/mk.js?v=3"></script>
-<script src="assets/experiencia.js"></script>
+<script src="assets/mk.js?v=20261225"></script>
+<script src="assets/mapa.js?v=20261225"></script>
+<script src="assets/experiencia.js?v=20261225"></script>
+<script src="assets/agenda.js?v=20261225"></script>
 <script>
 // === Medicaralia — Home: busca, especialidades, destaques, mapa e FAQ ===
 (function () {
@@ -320,7 +354,6 @@
     if (!grid) return;
 
     var lista = base.profissionais.slice(0, 3);
-    if (!base.profissionais.length) document.getElementById('secao-mapa').hidden = true;
     if (MK.demo) {
       document.getElementById("prof-title").textContent="Perfis de demonstração";
       document.querySelector("#prof-title + p").textContent="Dados fictícios para explorar a plataforma.";
@@ -359,29 +392,6 @@
     }).join('');
   }
 
-  function initMapa(base) {
-    var node = document.getElementById('home-mapa');
-    if (!node) return;
-
-    function carregar() {
-      MK.carregarLeaflet().then(function () {
-        node.textContent = '';
-        MK.montarMapa(node, base.profissionais, { padding: [40, 40] });
-      }).catch(function () {
-        node.textContent = 'N\u00e3o foi poss\u00edvel carregar o mapa agora.';
-      });
-    }
-
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (ent) {
-        ent.forEach(function (e) { if (e.isIntersecting) { carregar(); io.disconnect(); } });
-      }, { rootMargin: '180px' });
-      io.observe(node);
-    } else {
-      carregar();
-    }
-  }
-
   function initFAQ() {
     document.querySelectorAll('.mk-faq-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -402,7 +412,8 @@
   MK.carregarBase().then(function (base) {
     MK.inicio(base);
     renderProfissionais(base);
-    if(base.profissionais.length) initMapa(base);
+    MK.agendaInicial(base);
+    if (!base.profissionais.length) document.querySelectorAll('[data-modo]').forEach(function (a) { a.search += '&demo=1'; });
     initFAQ();
   });
 })();
