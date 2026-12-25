@@ -62,6 +62,7 @@ create table mensagens_historico (id bigint generated always as identity primary
 create table arquivos (sha256 char(64) not null, operacao_id uuid not null references operacoes, papel text not null, bytes bytea not null, em timestamptz not null default now(), primary key (operacao_id, sha256));
 create table avisos (id bigint generated always as identity primary key, para text not null, operacao_id uuid, texto text not null, em timestamptz not null default now(), lido_em timestamptz);
 create index on avisos (para, em desc);
+create table disponibilidades (id uuid primary key default gen_random_uuid(), medico_id uuid not null references medicos, inicio timestamptz not null, fim timestamptz not null, check (fim > inicio and fim - inicio <= interval '24 hours'));
 create table pedidos (usuario_id uuid not null, chave text not null, resposta jsonb not null, em timestamptz not null default now(), primary key (usuario_id, chave));
 
 -- Auditoria só aceita inclusão.

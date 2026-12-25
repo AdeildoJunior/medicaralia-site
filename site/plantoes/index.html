@@ -3,25 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Troca de plantões médicos | Medicaralia</title>
-  <meta name="description" content="Mural de troca e repasse de plantões entre médicos. Em preparação." />
+  <title>Troca e cobertura de plantões médicos | Medicaralia</title>
+  <meta name="description" content="Troca, repasse e cobertura de plantões com autorização da instituição, documento e histórico. Em preparação." />
   <meta name="robots" content="noindex, follow" />
-  <link rel="stylesheet" href="../assets/mk.css?v=20261225" />
-  <link rel="manifest" href="../site.webmanifest" />
-  <meta name="theme-color" content="#39420f" />
   <meta name="referrer" content="strict-origin" />
+  <meta name="theme-color" content="#39420f" />
+  <link rel="manifest" href="../site.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
-  <link rel="stylesheet" href="../assets/identidade.css?v=20261225" />
-  <link rel="stylesheet" href="../assets/busca.css?v=20261225" />
-  <link rel="stylesheet" href="../assets/premium.css?v=20261225" />
+  <link rel="stylesheet" href="../assets/mk.css?v=20261226" />
+  <link rel="stylesheet" href="../assets/identidade.css?v=20261226" />
+  <link rel="stylesheet" href="../assets/busca.css?v=20261226" />
+  <link rel="stylesheet" href="../assets/premium.css?v=20261226" />
+  <link rel="stylesheet" href="../plantoes/plantoes.css?v=20261226" />
 </head>
-<body>
-
-<div class="mk-demo-bar" role="status">
-  <div class="mk-wrap">
-    <strong>Pré-lançamento.</strong> Ainda não há profissionais publicados e o cadastro não está aberto.
-  </div>
-</div>
+<body class="pt">
 
 <header class="mk-header">
   <div class="mk-wrap">
@@ -38,13 +33,39 @@
   </div>
 </header>
 
-<main class="mk-wrap">
-  <h1>Troca de plantões</h1>
-  <p>Um mural para médicos oferecerem, trocarem e procurarem plantões entre si.</p>
-  <div class="mk-card">
-    <p><strong>Em preparação.</strong> Será restrito a médicos com registro conferido. A troca ou o repasse depende das regras e da autorização da instituição e do responsável pela escala. Não publique dados de pacientes.</p>
+<main>
+<section class="pt-capa"><div class="mk-wrap">
+  <div>
+    <h1>Troque de plantão com autorização e documento</h1>
+    <p>Médicos combinam, a instituição autoriza e todos assinam. A escala só muda no fim, com o histórico guardado.</p>
+    <div class="pt-botoes"><a class="mk-btn mk-btn-primary" href="app/?demo=1">Ver a demonstração</a><a class="mk-btn mk-btn-ghost" href="#como">Como funciona</a></div>
+    <p class="nota">Em preparação. Ainda não há plantões reais nem cadastro aberto.</p>
   </div>
-  <div id="plantoes"></div>
+  <div class="pt-termo" aria-label="Exemplo fictício de documento">
+    <div class="cima"><div><h2>Termo de substituição de plantão</h2><p>Exemplo fictício<br>Clínica médica, 19h às 7h</p></div><div class="qr" id="qr"></div></div>
+    <ol><li><span>Médicos aceitaram os mesmos termos<small>Data, setor e valor</small></span></li><li><span>Instituição autorizou<small>Coordenação verificada</small></span></li><li><span>Assinado por quem assume<small>Gov.br ou ICP-Brasil</small></span></li><li class="falta"><span>Falta a assinatura do titular<small>A escala ainda não mudou</small></span></li></ol>
+  </div>
+</div></section>
+
+<section class="pt-sec"><div class="mk-wrap">
+  <h2 class="t">O que você precisa resolver?</h2><p class="s">Cada opção abre a demonstração, com pessoas e instituições fictícias.</p>
+  <div class="pt-portas">
+    <div><h3>Para médicos</h3><a href="app/?demo=1&amp;como=rafael#/plantoes"><b>Buscar plantões</b><span>Filtre por especialidade e veja quais você pode assumir</span></a><a href="app/?demo=1&amp;como=helena#/publicar"><b>Disponibilizar plantão</b><span>Repasse inteiro ou só algumas horas</span></a><a href="app/?demo=1&amp;como=helena#/agenda"><b>Trocar plantão</b><span>Proponha uma data em troca da sua</span></a><a href="app/?demo=1&amp;como=helena#/negociacoes"><b>Encontrar substituto</b><span>Converse e feche os termos com um colega</span></a></div>
+    <div><h3>Para instituições</h3><a href="app/?demo=1&amp;como=coordenacao#/decisoes"><b>Autorizar pedidos</b><span>Vínculo, CRM, horários e descanso já conferidos</span></a><a href="app/?demo=1&amp;como=coordenacao#/escala"><b>Gerenciar escalas</b><span>Calendário, planilha e horas por médico</span></a><a href="app/?demo=1&amp;como=coordenacao#/regras"><b>Cadastrar instituição</b><span>Defina o que a unidade aceita</span></a><a href="../verificar/"><b>Verificar documento</b><span>Confira um termo pelo código ou QR Code</span></a></div>
+  </div>
+</div></section>
+
+<section class="pt-sec papel" id="como"><div class="mk-wrap">
+  <h2 class="t">Sem resposta da instituição, nada muda</h2><p class="s">O silêncio nunca vale como autorização. Se o prazo acabar, o pedido expira e a escala continua igual.</p>
+  <ol class="pt-passos"><li><h3>Combinar</h3><p>O médico publica o plantão. Interessados conversam em particular e registram propostas.</p></li><li><h3>Autorizar</h3><p>A coordenação vê os termos e a checagem automática. Ela autoriza, recusa ou pede mudança.</p></li><li><h3>Assinar</h3><p>O termo sai em PDF, com protocolo e QR Code. Se algo mudar, tudo é aceito e assinado de novo.</p></li><li><h3>Trabalhar</h3><p>A escala é atualizada. Só quem assumiu registra a presença no plantão.</p></li></ol>
+</div></section>
+
+<section class="pt-sec"><div class="mk-wrap"><p class="pt-lema"><span>Todo plantão negociado.</span><span>Todo acordo documentado.</span><span>Toda substituição autorizada.</span><span>Toda operação rastreável.</span></p></div></section>
+
+<section class="pt-sec papel"><div class="mk-wrap pt-limites">
+  <div><h2 class="t">O que fica fora da plataforma</h2><p class="s">Estes limites protegem o médico e a instituição.</p><p style="margin-top:22px"><a class="mk-btn mk-btn-ghost" href="regras/">Ver regras por tipo de vínculo</a></p></div>
+  <dl><dt>O dinheiro do plantão</dt><dd>O pagamento é feito direto entre quem deve e quem recebe. A Medicaralia não guarda valores e não cobra percentual sobre honorário médico.</dd><dt>Pagamento entre servidores públicos</dt><dd>Um servidor não paga outro para trabalhar no seu lugar por aqui. Essa opção fica bloqueada.</dd><dt>Dados de pacientes</dt><dd>Não há espaço para informação clínica. A passagem do plantão é feita de médico para médico, na instituição.</dd><dt>A decisão da instituição</dt><dd>Registrar um acordo não substitui a autorização nem as normas internas de cada unidade.</dd></dl>
+</div></section>
 </main>
 
 <footer class="mk-footer" aria-label="Rodapé Medicaralia">
@@ -70,6 +91,9 @@
         <div class="mk-footer-links">
           <a href="../cadastro/">Programa de fundadores</a>
           <a href="../sobre/#planos">Planos</a>
+          <a href="../plantoes/">Plantões</a>
+          <a href="../plantoes/regras/">Regras dos plantões</a>
+          <a href="../verificar/">Verificar documento</a>
         </div>
       </div>
     </div>
@@ -80,43 +104,11 @@
   </div>
 </footer>
 
-<script src="../assets/mk.js?v=20261225"></script>
-<script src="../assets/mapa.js?v=20261225"></script>
-<script src="../assets/experiencia.js?v=20261225"></script>
-<script>
-(function () {
-  'use strict';
-  var alvo = document.getElementById('plantoes');
-  if (!MK.demo) {
-    alvo.innerHTML = '<div class="mk-empty" style="margin:32px 0 64px"><h3>O mural ainda não está aberto</h3>' +
-      '<p>Não há anúncios reais nem cadastro.</p><a class="mk-btn mk-btn-primary" href="../plantoes/?demo=1">Ver demonstração</a></div>';
-    return;
-  }
-  MK.loadJSON('demo/plantoes.json').then(function (d) {
-    var lista = (d && d.plantoes) || [];
-    var campos = [['tipo', 'Tipo'], ['especialidade', 'Especialidade'], ['cidade', 'Cidade']];
-    alvo.innerHTML = '<div class="mk-plantao-filtros">' + campos.map(function (c) {
-      var valores = lista.map(function (p) { return p[c[0]]; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort();
-      return '<label>' + c[1] + '<select data-campo="' + c[0] + '"><option value="">Todos</option>' +
-        valores.map(function (v) { return '<option>' + MK.esc(v) + '</option>'; }).join('') + '</select></label>';
-    }).join('') + '</div><p id="total" role="status"></p><div class="mk-plantao-lista" id="lista"></div>';
-    function desenhar() {
-      var vistos = lista.filter(function (p) {
-        return Array.prototype.every.call(alvo.querySelectorAll('select'), function (s) {
-          return !s.value || p[s.getAttribute('data-campo')] === s.value;
-        });
-      });
-      document.getElementById('total').textContent = MK.plural(vistos.length, 'anúncio fictício', 'anúncios fictícios');
-      document.getElementById('lista').innerHTML = vistos.map(function (p) {
-        return '<article class="mk-card"><span class="mk-tag mk-tag--green">' + MK.esc(p.tipo) + '</span>' +
-          '<h2>' + MK.esc(p.especialidade) + '</h2><p>' + MK.esc(p.bairro) + ', ' + MK.esc(p.cidade) + '</p>' +
-          '<p>' + MK.esc(p.data.split('-').reverse().join('/')) + ' · ' + MK.esc(p.turno) + '</p><p>' + MK.esc(p.observacao) + '</p></article>';
-      }).join('');
-    }
-    alvo.addEventListener('change', desenhar);
-    desenhar();
-  });
-})();
+<script src="../assets/mk.js?v=20261226"></script>
+<script src="../assets/experiencia.js?v=20261226"></script>
+<script type="module">
+import { svg } from './nucleo/qr.js';
+document.getElementById('qr').innerHTML = svg(new URL('../verificar/', location.href).href, 'QR Code que abre a página de verificação');
 </script>
 </body>
 </html>

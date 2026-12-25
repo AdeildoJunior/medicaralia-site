@@ -4,6 +4,7 @@ import { criar, executar, vistaPara, vistaVerificacao, ErroRegra } from '../site
 import { filtrarTexto, FLAGS } from '../site/plantoes/nucleo/regras.js';
 import { GENESE, elo, sha256, conferirPdfAssinado } from '../site/plantoes/nucleo/prova.js';
 import { gerarPdf } from '../site/plantoes/nucleo/documento.js';
+import * as C from '../site/plantoes/nucleo/cadastro.js';
 import { FINAIS } from '../site/plantoes/nucleo/estados.js';
 
 const nega = (c, m) => { throw new ErroRegra(c, m); };
@@ -168,6 +169,48 @@ export class Servico {
       const o = (await c.query('select o.corpo, i.nome, i.regras from operacoes o join instituicoes i on i.id = o.instituicao_id where o.codigo = $1', [codigo])).rows[0]; if (!o) return null;
       const n = (await c.query('select id, nome from medicos where id = any($1)', [[o.corpo.titular_id, o.corpo.substituto_id].filter(Boolean)])).rows;
       return vistaVerificacao(o.corpo, o, (id) => n.find((x) => x.id === id)?.nome || null);
+    });
+  }
+  /* Tudo o que a pessoa pode ver, já recortado pelo banco. */
+  async estado(u) {
+    const ator = await this.ator(u), oportunidades = this.flags.operacoes_reais ? await this.oportunidades(u) : [], operacoes = await this.minhas(u);
+    return this.tx(u.id, u.papel, async (c) => {
+      const q = async (s) => (await c.query(s)).rows;
+      const r = { medicos: await q('select * from medicos order by nome'), instituicoes: await q('select * from instituicoes order by nome'), vinculos: await q('select * from vinculos'), escala: await q("select * from escala where fim > now() - interval '60 days' order by inicio"),
+        avisos: await q('select * from avisos order by id desc limit 100'), disponibilidades: await q('select * from disponibilidades where fim > now() order by inicio'), denuncias: ator.tipo === 'admin' ? await q('select * from mensagens where denunciada') : [] };
+      return { eu: { id: u.id, tipo: ator.tipo, instituicoes: ator.instituicoes, medico: r.medicos.find((m) => m.id === u.id) || null }, operacoes, oportunidades, ...r };
+    });
+  }
+  /* Cadastros. A permissão é decidida pelas políticas do banco; aqui só se valida o conteúdo. */
+  async cadastro(u, tipo, d) {
+    this.aberto(); await this.ator(u);
+    const exigeMfa = () => { if (!u.mfa) nega('mfa', 'Confirme o segundo fator de acesso.'); }, prova = () => { if (String(d.evidencia || '').trim().length < 5) nega('cadastro', 'Descreva o que foi conferido.'); return String(d.evidencia).trim(); };
+    return this.tx(u.id, u.papel, async (c) => {
+      const um = async (s, v) => { const r = await c.query(s, v); if (!r.rowCount) nega('permissao', 'Sem permissão.'); return r; };
+      const decide = (t, alvo, dados) => c.query('insert into decisoes_admin (por, tipo, alvo, dados) values (eu(), $1, $2, $3)', [t, alvo, dados]);
+      switch (tipo) {
+        case 'perfil.salvar': { const p = C.validarPerfil(d); await c.query('insert into medicos (id, nome, crm, uf_crm, especialidades) values (eu(), $1, $2, $3, $4)', [p.nome, p.crm, p.uf_crm, p.especialidades]); return null; }
+        case 'vinculo.pedir': await c.query('insert into vinculos (medico_id, instituicao_id, regime) values (eu(), $1, $2)', [d.instituicao_id, C.validarRegime(d.regime)]); return null;
+        case 'disponibilidade.salvar': { const p = C.validarPeriodo(d); await c.query('insert into disponibilidades (medico_id, inicio, fim) values (eu(), $1, $2)', [p.inicio, p.fim]); return null; }
+        case 'disponibilidade.remover': await um('delete from disponibilidades where id = $1', [d.id]); return null;
+        case 'avisos.ler': await c.query('update avisos set lido_em = now() where lido_em is null'); return null;
+        case 'mensagem.escrever': return this.escrever(u, d.operacao_id, d.medico_id, d.texto);
+        case 'mensagem.editar': { const f = filtrarTexto(d.texto); if (f) nega('texto', f); await um('update mensagens set texto = $2 where id = $1 and autor_id = eu()', [d.id, d.texto.trim()]); return null; }
+        case 'mensagem.denunciar': await um('update mensagens set denunciada = true where id = $1', [d.id]); return null;
+        case 'vinculo.habilitar': { exigeMfa(); const m = (await um('select crm_situacao, suspenso from medicos where id = $1', [d.medico_id])).rows[0]; if (d.habilitado && (m.crm_situacao !== 'ativo' || m.suspenso)) nega('crm', 'O CRM ainda não foi conferido.');
+          await um('update vinculos set habilitado = $3, habilitado_por = eu() where medico_id = $1 and instituicao_id = $2 and coordeno(instituicao_id)', [d.medico_id, d.instituicao_id, !!d.habilitado]); return null; }
+        case 'regras.salvar': exigeMfa(); await um('update instituicoes set regras = $2 where id = $1', [d.instituicao_id, C.validarRegras(d.regras || {})]); return null;
+        case 'escala.importar': {
+          exigeMfa(); const h = (await c.query('select m.* from medicos m join vinculos v on v.medico_id = m.id where v.instituicao_id = $1 and v.habilitado and coordeno(v.instituicao_id)', [d.instituicao_id])).rows, r = C.lerPlanilha(d.csv, h, (await c.query('select * from escala where instituicao_id = $1', [d.instituicao_id])).rows);
+          if (!r.problemas.length && !d.conferir) for (const x of r.boas) await c.query('insert into escala (medico_id, instituicao_id, inicio, fim, setor, especialidade) values ($1,$2,$3,$4,$5,$6)', [x.medico_id, d.instituicao_id, x.inicio, x.fim, x.setor, x.especialidade]);
+          return r;
+        }
+        case 'medico.conferir': { exigeMfa(); if (!C.VERIFICACOES[d.chave]) nega('cadastro', 'Item desconhecido.'); const e = prova();
+          await um("update medicos set verificacoes = verificacoes || jsonb_build_object($2::text, jsonb_build_object('em', now(), 'validade', now() + interval '180 days')), crm_situacao = case when $2 = 'crm' then 'ativo' else crm_situacao end where id = $1", [d.medico_id, d.chave]); await decide('medico.' + d.chave, d.medico_id, { evidencia: e }); return null; }
+        case 'medico.suspender': exigeMfa(); await um('update medicos set suspenso = $2 where id = $1', [d.medico_id, !!d.suspenso]); await decide('medico.suspenso', d.medico_id, { suspenso: !!d.suspenso }); return null;
+        case 'instituicao.conferir': exigeMfa(); await c.query('select conferir_instituicao($1, $2, $3)', [d.instituicao_id, !!d.participante, prova()]); return null;
+        default: nega('acao', 'Ação desconhecida.');
+      }
     });
   }
   /* Rodar a cada minuto. Sem decisão até o início, a operação expira; silêncio nunca autoriza. */

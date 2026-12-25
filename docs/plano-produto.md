@@ -4,7 +4,7 @@ Diretório e agendamento de profissionais de saúde, no espírito de marketplace
 Foco inicial: médicos recém-formados. Segunda frente: mural de troca de plantões entre médicos.
 
 ## Pronto em demonstração
-Busca, perfil, mapa, escolha de horário preferido, mural de plantões com filtros.
+Busca, perfil, mapa, escolha de horário preferido, demonstração do Medicaralia Plantões (ver plantoes/README.md).
 
 ## Falta para operar (nesta ordem)
 1. Canal oficial de contato e política de privacidade.

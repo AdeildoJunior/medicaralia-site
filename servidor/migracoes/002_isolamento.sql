@@ -11,7 +11,7 @@ create function meus_vinculos(m uuid) returns boolean language sql stable securi
   select exists (select from vinculos where medico_id = m and coordeno(instituicao_id)) or exists (select from operacoes where substituto_id = m and coordeno(instituicao_id)) $$;
 
 do $$ declare t text; begin
-  foreach t in array array['organizacoes','instituicoes','medicos','coordenadores','administradores','vinculos','escala','operacoes','eventos','mensagens','mensagens_historico','arquivos','avisos','pedidos'] loop
+  foreach t in array array['organizacoes','instituicoes','medicos','coordenadores','administradores','vinculos','escala','operacoes','eventos','mensagens','mensagens_historico','arquivos','avisos','pedidos','disponibilidades'] loop
     execute format('alter table %I enable row level security', t);
   end loop; end $$;
 
@@ -19,7 +19,12 @@ create policy le on instituicoes for select using (true);
 create policy adm on instituicoes for all using (sou_admin()) with check (sou_admin());
 create policy regras on instituicoes for update using (coordeno(id)) with check (coordeno(id));
 create policy adm on organizacoes for all using (sou_admin()) with check (sou_admin());
-create policy le on medicos for select using (id = eu() or sou_admin() or meus_vinculos(id));
+-- Quem negocia vê a identificação da outra ponta.
+create function negocio_com(m uuid) returns boolean language sql stable security definer set search_path = public as $$
+  select exists (select from operacoes where (titular_id = eu() and m = any(interessados)) or (titular_id = m and eu() = any(interessados))) $$;
+create policy le on medicos for select using (id = eu() or sou_admin() or meus_vinculos(id) or negocio_com(id));
+create policy meu on disponibilidades for all using (medico_id = eu()) with check (medico_id = eu());
+create policy coord on disponibilidades for select using (meus_vinculos(medico_id));
 create policy cria on medicos for insert with check (id = eu() and verificacoes = '{}' and crm_situacao = 'nao_conferido' and not suspenso);
 create policy adm on medicos for update using (sou_admin()) with check (sou_admin());
 create policy le on coordenadores for select using (usuario_id = eu() or sou_admin());
@@ -57,7 +62,7 @@ create trigger autor before update on mensagens for each row execute function so
 
 grant usage on schema public to plantoes_app;
 grant select, insert, update on instituicoes, organizacoes, medicos, coordenadores, vinculos, operacoes to plantoes_app;
-grant select, insert, update, delete on escala to plantoes_app;
+grant select, insert, update, delete on escala, disponibilidades to plantoes_app;
 grant select on administradores, mensagens_historico to plantoes_app;
 grant select, insert on eventos, arquivos, pedidos to plantoes_app;
 grant select, insert, update (texto, denunciada) on mensagens to plantoes_app;
@@ -72,7 +77,7 @@ create function conferir_instituicao(i uuid, p boolean, evidencia text) returns 
   update instituicoes set participante = p, verificada_em = coalesce(verificada_em, now()) where id = i;
   insert into decisoes_admin (por, tipo, alvo, dados) values (eu(), 'instituicao', i, jsonb_build_object('participante', p, 'evidencia', evidencia)); end $$;
 revoke all on function conferir_instituicao from public; grant execute on function conferir_instituicao to plantoes_app;
-grant execute on function eu, papel_atual, sou_admin, coordeno, meus_vinculos to plantoes_app;
+grant execute on function eu, papel_atual, sou_admin, coordeno, meus_vinculos, negocio_com to plantoes_app;
 alter table decisoes_admin enable row level security;
 create policy le on decisoes_admin for select using (sou_admin());
 create policy ins on decisoes_admin for insert with check (por = eu() and sou_admin());

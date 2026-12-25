@@ -24,6 +24,8 @@ export function criarApi(servico, autenticar, { origem = 'https://medicaralia.co
       const papel = req.headers['x-papel'] || 'medico'; if (!['medico', 'coordenacao', 'admin'].includes(papel)) return manda(400, { erro: 'Papel desconhecido.' });
       const u = { ...quem, papel }, chave = req.headers['idempotency-key'];
       if (req.method === 'GET') {
+        if (a === 'estado') return manda(200, await servico.estado(u));
+        if (a === 'operacoes' && c === 'arquivo' && d) { const x = /^[0-9a-f]{64}$/.test(d) && await servico.arquivo(u, b, d); return x ? manda(200, { base64: x.toString('base64') }) : manda(404, { erro: 'Arquivo não encontrado.' }); }
         if (a === 'oportunidades') return manda(200, await servico.oportunidades(u));
         if (a === 'operacoes' && !b) return manda(200, await servico.minhas(u));
         if (a === 'operacoes' && c === 'trilha') return manda(200, await servico.trilha(u, b));
@@ -32,6 +34,7 @@ export function criarApi(servico, autenticar, { origem = 'https://medicaralia.co
       if (req.method === 'POST') {
         let s = ''; for await (const p of req) { s += p; if (s.length > 11e6) return manda(413, { erro: 'Arquivo grande demais.' }); }
         const corpo = s ? JSON.parse(s) : {};
+        if (a === 'cadastro' && b) return manda(200, await servico.cadastro(u, b, corpo) ?? {});
         if (a === 'operacoes' && !b) return manda(201, await servico.criar(u, chave, corpo));
         if (a === 'operacoes' && c === 'mensagens' && d) return manda(201, await servico.escrever(u, b, d, corpo.texto));
         if (a === 'operacoes' && c) return manda(200, await servico.executar(u, chave, b, c, corpo));
@@ -40,6 +43,7 @@ export function criarApi(servico, autenticar, { origem = 'https://medicaralia.co
     } catch (e) {
       if (e.codigo) return manda(STATUS[e.codigo] || 422, { erro: e.message, codigo: e.codigo, itens: e.itens });
       if (e instanceof SyntaxError || e.code === '22P02') return manda(400, { erro: 'Pedido inválido.' });
+      if (e.code === '23505') return manda(409, { erro: 'Este cadastro já existe.' });
       if (e.code === '42501') return manda(403, { erro: 'Sem permissão.' });
       console.error(e.code || e.name); manda(500, { erro: 'Algo deu errado. Tente de novo.' });
     }
