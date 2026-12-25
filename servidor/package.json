@@ -1,0 +1,1 @@
+{"type":"module","private":true,"name":"medicaralia-plantoes","scripts":{"teste":"node --test testes/*.test.js"},"dependencies":{"pg":"^8.13.0","jose":"^5.9.0"}}
